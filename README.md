@@ -54,6 +54,7 @@ por meio de ocorrências na plataforma de forma anônima. Ex: área de lixo
 acumulado, área perigosa, etc. Informando categoria, descrição textual, anexando foto e capturando a
 geolocalização.
 
+
 5. BENEFÍCIOS DA APLICAÇÃO:
 
 - 1. Transparência e acesso à informação: Centraliza dados dispersos sobre
