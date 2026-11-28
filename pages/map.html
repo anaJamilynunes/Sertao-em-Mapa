@@ -3,54 +3,158 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sertão em Mapa - Mapa</title>
+  <title>Sertão em Mapa</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="../style.css">
 </head>
-<body>
+<body class="tela-mapa">
 
-  <nav>
-    <div class="nav-centro">
-      <a href="home.html"><button>Início</button></a>
-      <a href="map.html"><button class="btn-ativo">Mapa</button></a>
-      <a href="about.html"><button>Sobre</button></a>
+  <header class="topo-navbar">
+    <div class="topo-esquerda">
+      <a href="../index.html" class="marca-titulo" aria-label="Sertão em Mapa">
+        <img src="../assets/logo-sertao-em-mapa.svg" alt="Sertão em Mapa" class="logo-navbar">
+      </a>
+
+      <div class="caixa-busca">
+        <svg class="icone-lupa" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+        </svg>
+        <input type="text" id="campo-busca" placeholder="Ex: Rua Florêncio Lopes">
+        <button type="button" id="btn-limpar-busca" class="btn-limpar-x" title="Limpar busca" aria-label="Limpar busca">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
-    <a href="login.html" class="btn-login-nav"><button>Login</button></a>
-  </nav>
 
-  <main class="conteudo-mapa">
-    <h2 class="titulo-principal">Marque a ocorrência no mapa ou digite o endereço</h2>
-    
-    <div class="busca-container">
-      <input type="text" placeholder="Ex: Av.José de Freitas Queiroz, Cedro">
-      <button class="btn-buscar">Buscar</button>
-    </div>
+    <nav class="topo-direita">
+      <a href="about.html" class="btn-info-site" title="Sobre o site" aria-label="Sobre o site">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+      </a>
+      <a href="login.html" class="btn-avatar-usuario" title="Entrar" aria-label="Entrar">
+        <!-- Quando houver login, dá pra trocar esse SVG pela <img> da foto do usuário -->
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+        </svg>
+      </a>
+    </nav>
+  </header>
 
-    <div class="layout-principal">
-      
-      <aside class="detalhes-ocorrencia">
-        <h3>Detalhes da ocorrência</h3>
-        <h4>Arco histórico destruído</h4>
-        <p class="descricao">
-          Um caminhão com caçamba atingiu e derrubou o arco histórico de acesso ao Açude Cedro. Ninguém ficou ferido. A estrutura remonta ao período de construção do açude.
-        </p>
-        <div class="infos-lista">
-          <p><strong>Local:</strong> Av. José de Freitas Queiroz, Cedro</p>
-          <p><strong>Status:</strong> Em análise</p>
-          <p><strong>Responsável:</strong> Dnocs</p>
-        </div>
-      </aside>
-
-      <div id="mapa-container" onclick="registrarOcorrencia(event)">
-        <img src="../assets/map.png" alt="Mapa de Quixadá">
+  <main class="container-mapa-principal">
+    <aside class="painel-lateral" id="painel-lateral">
+      <div class="painel-cabecalho">
+        <h2>Filtros</h2>
+        <button type="button" id="btn-fechar-filtros" class="btn-fechar-painel" title="Ocultar painel" aria-label="Ocultar painel de filtros">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
 
-      
-      <!-- <div class="espacador-direito"></div> -->
+      <div class="painel-conteudo">
+        <section class="secao-filtro">
+          <h3 class="titulo-secao">Ocorrências</h3>
+          <div class="lista-checkboxes" id="filtro-tipo">
+            <label class="item-checkbox">
+              <input type="checkbox" value="Lixo acumulado" checked>
+              <span class="checkbox-visual" aria-hidden="true"></span>
+              <span class="icone-categoria" style="background-color: #c94a15;">L</span>
+              <span class="texto-categoria">Lixo acumulado</span>
+            </label>
 
-    </div>
+            <label class="item-checkbox">
+              <input type="checkbox" value="Alagamento" checked>
+              <span class="checkbox-visual" aria-hidden="true"></span>
+              <span class="icone-categoria" style="background-color: #1f618d;">A</span>
+              <span class="texto-categoria">Alagamento</span>
+            </label>
+
+            <label class="item-checkbox">
+              <input type="checkbox" value="Obra parada" checked>
+              <span class="checkbox-visual" aria-hidden="true"></span>
+              <span class="icone-categoria" style="background-color: #6c3483;">O</span>
+              <span class="texto-categoria">Obra parada</span>
+            </label>
+
+            <label class="item-checkbox">
+              <input type="checkbox" value="Iluminação pública" checked>
+              <span class="checkbox-visual" aria-hidden="true"></span>
+              <span class="icone-categoria" style="background-color: #d68910;">I</span>
+              <span class="texto-categoria">Iluminação pública</span>
+            </label>
+
+            <label class="item-checkbox">
+              <input type="checkbox" value="Outros" checked>
+              <span class="checkbox-visual" aria-hidden="true"></span>
+              <span class="icone-categoria" style="background-color: #5d6d7e;">…</span>
+              <span class="texto-categoria">Outros</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="secao-filtro">
+          <h3 class="titulo-secao">Status</h3>
+          <div class="lista-checkboxes" id="filtro-status">
+            <label class="item-checkbox">
+              <input type="checkbox" value="Abertas" checked>
+              <span class="checkbox-visual" aria-hidden="true"></span>
+              <span class="texto-categoria">Abertas</span>
+            </label>
+
+            <label class="item-checkbox">
+              <input type="checkbox" value="Em análise" checked>
+              <span class="checkbox-visual" aria-hidden="true"></span>
+              <span class="texto-categoria">Em análise</span>
+            </label>
+
+            <label class="item-checkbox">
+              <input type="checkbox" value="Resolvidas" checked>
+              <span class="checkbox-visual" aria-hidden="true"></span>
+              <span class="texto-categoria">Resolvidas</span>
+            </label>
+          </div>
+        </section>
+
+        <details class="secao-ocorrencias">
+          <summary class="cabecalho-ocorrencias">
+            <span class="cabecalho-ocorrencias-esq">
+              <span class="titulo-secao">Lista de ocorrências</span>
+              <span id="contador-ocorrencias" class="contador-badge">0</span>
+            </span>
+            <svg class="icone-seta-dropdown" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+
+          <div id="lista-ocorrencias" class="lista-cards-ocorrencias"></div>
+        </details>
+      </div>
+    </aside>
+
+    <section class="coluna-mapa">
+      <button type="button" id="btn-abrir-filtros" class="btn-flutuante-filtros" hidden aria-label="Abrir painel de filtros">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="7" y1="12" x2="17" y2="12"></line>
+          <line x1="10" y1="18" x2="14" y2="18"></line>
+        </svg>
+        Filtros
+      </button>
+      <div id="mapa-osm"></div>
+    </section>
   </main>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="../scripts/map.js"></script>
-
 </body>
 </html>
