@@ -51,9 +51,10 @@ interativo com os limites dos bairros de Quixadá e as ocorrências geolocalizad
 - 4. RF04 - Camadas de Mapas Sobrepostas: O sistema deve permitir que o usuário
 sobreponha diferentes camadas no mapa (ex: densidade demográfica, áreas de
 risco de alagamento) para cruzamento de dados. 
+- 5. RF05 - Monitorar ocorrência: O usuário pode monitorar as denúncias registradas e acompanhar em tempo real o andamento de cada queixa, verificando se o problema continua pendente, se já está em análise pelos órgãos responsáveis ou se foi definitivamente resolvido pela comunidade e pela gestão pública.
 
 
-5. BENEFÍCIOS DA APLICAÇÃO:
+## 5. BENEFÍCIOS DA APLICAÇÃO:
 
 - 1. Transparência e acesso à informação: Centraliza dados dispersos sobre
 problemas urbanos (como alagamentos, acúmulo de lixo e obras paralisadas) em
@@ -72,3 +73,32 @@ desde o registro até que a comunidade confirme sua persistência ou resolução
 - 5. Otimização da gestão pública: Fornece dados agregados e mapeados (como
 mapas de calor e sobreposição de dados) para apoiar os órgãos de gestão na
 priorização de recursos para situações urgentes.
+
+## 6. SOLUÇÃO DO PROBLEMA IDENTIFICADO:
+Para solucionar o problema identificado — que consiste na falta de um canal oficial para a população denunciar, no acúmulo de problemas estruturais nas ruas da cidade e no desconhecimento dessas ocorrências por parte dos órgãos responsáveis —, o projeto Sertão em Mapa consolida-se como uma plataforma web colaborativa e geolocalizada voltada ao monitoramento urbano em tempo real. Por meio de uma interface interativa dividida pelos bairros do município, qualquer morador devidamente cadastrado pode apontar diretamente no mapa o local exato de ocorrências como pontos de alagamento, vias danificadas, descarte irregular de lixo, obras paralisadas ou falhas na iluminação pública. Cada registro reúne evidências visuais (fotos), descrição detalhada, categorização e coordenadas geográficas precisas, garantindo rastreabilidade e credibilidade às informações.
+
+## PARTICIPANTES:
+
+1. ANA BEATRIZ PEREIRA CAPISTRANO 
+- CIÊNCIA DA COMPUTAÇÃO.
+- 583037.
+
+2. ANA JAMILY NUNES DA SILVA 
+- CIÊNCIA DA COMPUTAÇÃO.
+- 579542.
+
+3. ANTONIA TAYNA VITORIA DE LIMA FRANCO 
+- SISTEMAS DE INFORMAÇÃO.
+- 605063.
+
+4. LUCAS ROBERTO OLIVEIRA DE SOUSA 
+- ENGENHARIA DE SOFTWARE.
+- 592672.
+
+5. VINICIUS GARCIA DE LIMA FERREIRA 
+- SISTEMAS DE INFORMAÇÃO.
+- 609418.
+
+6. CARLOS EDUARDO SILVA ANDRADE 
+- REDES DE COMPUTADORES.
+- 581735.
