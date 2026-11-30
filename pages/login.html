@@ -4,35 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sertão em Mapa - Login</title>
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../login.css">
 </head>
 <body>
 
-  <nav>
-    <div class="nav-botoes">
-      <a href="home.html"><button>Início</button></a>
-      <a href="map.html"><button>Mapa</button></a>
-      <a href="about.html"><button>Sobre</button></a>
-    </div>
-    <a href="login.html" class="btn-login-nav"><button class="ativo">Login</button></a>
-  </nav>
+  <main class="card">
+    <a href="map.html" class="close" aria-label="Fechar">✕</a>
 
-  <main class="conteudo-pagina">
-    <div class="login-container">
-      <h2>Entrar</h2>
-      <p>Bem-vindo ao Sertão em Mapa</p>
+    <nav class="tabs">
+      <a href="login.html" class="tab active">Entrar</a>
+      <a href="registro.html" class="tab">Criar conta</a>
+    </nav>
 
-      <form id="form-login">
-        <input type="text" id="usuario" placeholder="Usuário" required>
-        <input type="password" id="senha" placeholder="Senha" required>
-        <button type="button" class="btn-login" onclick="window.location.href='home.html'">Acessar Mapa</button>
-      </form>
+    <p class="subtitle">Bem-vindo ao Sertão em Mapa</p>
 
-      <div class="registro-link">
-        <p>Não tem uma conta? <a href="registro.html">Registre-se aqui</a></p>
-      </div>
-    </div>
+    <form id="form-login">
+      <input type="text" id="usuario" placeholder="Usuário" required>
+      <input type="password" id="senha" placeholder="Senha" required>
+      <button type="button" class="btn" onclick="window.location.href='map.html'">Acessar Mapa</button>
+    </form>
   </main>
-
+   <script src="../scripts/login.js"></script>
 </body>
 </html>
