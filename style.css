@@ -507,3 +507,75 @@ body.tela-mapa {
   font-size: 0.83rem;
   margin-bottom: 6px;
 }
+
+/* painel de sair */
+
+.painel-sair {
+  padding: 12px 16px;
+  border-top: 1px solid #e3e6ea;
+}
+
+.btn-sair-painel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: #444;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-sair-painel:hover {
+  background: #fdecea;
+  color: #c0392b;
+}
+
+.modal-sair {
+  border: none;
+  border-radius: 12px;
+  padding: 24px;
+  width: min(90vw, 340px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.modal-sair::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.modal-sair h3 {
+  margin: 0 0 8px;
+}
+
+.modal-sair p {
+  margin: 0 0 20px;
+  color: #555;
+}
+
+.modal-sair-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-modal {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn-modal-secundario {
+  background: #eceff1;
+  color: #333;
+}
+
+.btn-modal-perigo {
+  background: #c0392b;
+  color: #fff;
+}

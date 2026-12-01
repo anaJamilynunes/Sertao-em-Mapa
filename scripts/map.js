@@ -351,6 +351,24 @@ campoBusca.addEventListener("keydown", (e) => {
   }
 });
 
+/* sair */
+
+const modalSair = document.getElementById('modal-sair');
+const btnSair = document.getElementById('btn-sair');
+const btnCancelarSair = document.getElementById('btn-cancelar-sair');
+const btnConfirmarSair = document.getElementById('btn-confirmar-sair');
+
+btnSair.addEventListener('click', () => modalSair.showModal());
+btnCancelarSair.addEventListener('click', () => modalSair.close());
+
+modalSair.addEventListener('click', (e) => {
+  if (e.target === modalSair) modalSair.close();
+});
+
+btnConfirmarSair.addEventListener('click', () => {
+  window.location.href = '../index.html';
+});
+
 btnLimparBusca.addEventListener("click", () => {
   campoBusca.value = "";
   termoBusca = "";
@@ -363,3 +381,5 @@ btnLimparBusca.addEventListener("click", () => {
 });
 
 atualizarTela();
+
+
