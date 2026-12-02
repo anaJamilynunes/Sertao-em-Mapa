@@ -366,7 +366,9 @@ modalSair.addEventListener('click', (e) => {
 });
 
 btnConfirmarSair.addEventListener('click', () => {
-  window.location.href = '../index.html';
+   localStorage.removeItem('usuarioLogado');
+  sessionStorage.clear();
+  window.location.href = 'login.html'
 });
 
 btnLimparBusca.addEventListener("click", () => {
@@ -381,5 +383,6 @@ btnLimparBusca.addEventListener("click", () => {
 });
 
 atualizarTela();
+
 
 
