@@ -3,54 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sertão em Mapa - Mapa</title>
+  <title>Sertão em Mapa</title>
+
+  <!-- CSS da API OpenStreetMap (Leaflet) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="../style.css">
 </head>
-<body>
+<body class="tela-mapa">
 
-  <nav>
-    <div class="nav-centro">
-      <a href="home.html"><button>Início</button></a>
-      <a href="map.html"><button class="btn-ativo">Mapa</button></a>
-      <a href="about.html"><button>Sobre</button></a>
+  <!-- Barra Superior (sem a aba Denúncias) -->
+  <header class="topo-navbar">
+    <div class="topo-esquerda">
+      <a href="index.html" class="marca-titulo">Sertão em mapa</a>
+
+      <div class="caixa-busca">
+        <svg class="icone-lupa" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+        </svg>
+        <input type="text" id="campo-busca" placeholder="Ex: Rua Florêncio Lopes">
+        <button type="button" id="btn-limpar-busca" class="btn-limpar-x" title="Limpar busca">×</button>
+      </div>
     </div>
-    <a href="login.html" class="btn-login-nav"><button>Login</button></a>
-  </nav>
 
-  <main class="conteudo-mapa">
-    <h2 class="titulo-principal">Marque a ocorrência no mapa ou digite o endereço</h2>
+    <nav class="topo-direita">
+      <a href="pages/about.html" class="nav-link">Sobre</a>
+      <a href="pages/login.html" class="btn-entrar">Entrar</a>
+    </nav>
+  </header>
+
+  <!-- Conteúdo Principal: Painel de Filtros/Ocorrências + OpenStreetMap -->
+  <main class="container-mapa-principal">
     
-    <div class="busca-container">
-      <input type="text" placeholder="Ex: Av.José de Freitas Queiroz, Cedro">
-      <button class="btn-buscar">Buscar</button>
-    </div>
-
-    <div class="layout-principal">
+    <aside class="painel-lateral">
       
-      <aside class="detalhes-ocorrencia">
-        <h3>Detalhes da ocorrência</h3>
-        <h4>Arco histórico destruído</h4>
-        <p class="descricao">
-          Um caminhão com caçamba atingiu e derrubou o arco histórico de acesso ao Açude Cedro. Ninguém ficou ferido. A estrutura remonta ao período de construção do açude.
-        </p>
-        <div class="infos-lista">
-          <p><strong>Local:</strong> Av. José de Freitas Queiroz, Cedro</p>
-          <p><strong>Status:</strong> Em análise</p>
-          <p><strong>Responsável:</strong> Dnocs</p>
-        </div>
-      </aside>
+      <!-- Linha Superior: 2 Caixas Lado a Lado (Filtro e Status) -->
+      <div class="grade-filtros-topo">
+        
+        <!-- Caixa 1: Filtro por Tipo -->
+        <section class="caixa-painel">
+          <h2>Filtro</h2>
+          <div class="grupo-pills" id="filtro-tipo">
+            <button type="button" class="btn-pill ativo" data-tipo="Todos">Todos</button>
+            <button type="button" class="btn-pill" data-tipo="Lixo">Lixo</button>
+            <button type="button" class="btn-pill" data-tipo="Alagamento">Alagamento</button>
+            <button type="button" class="btn-pill" data-tipo="Ocupação">Ocupação</button>
+            <button type="button" class="btn-pill" data-tipo="Outros">Outros</button>
+          </div>
+        </section>
 
-      <div id="mapa-container" onclick="registrarOcorrencia(event)">
-        <img src="../assets/map.png" alt="Mapa de Quixadá">
+        <!-- Caixa 2: Filtro por Status -->
+        <section class="caixa-painel">
+          <h2>Status</h2>
+          <div class="grupo-pills" id="filtro-status">
+            <button type="button" class="btn-pill ativo" data-status="Todos">Todos</button>
+            <button type="button" class="btn-pill" data-status="Aberto">Aberto</button>
+            <button type="button" class="btn-pill" data-status="Em Análise">Em Análise</button>
+            <button type="button" class="btn-pill" data-status="Resolvidas">Resolvidas</button>
+          </div>
+        </section>
+
       </div>
 
-      
-      <div class="espacador-direito"></div>
+      <!-- Caixa Inferior: Lista de Ocorrências Filtradas -->
+      <section class="caixa-painel caixa-ocorrencias">
+        <div class="cabecalho-ocorrencias">
+          <h2>Ocorrências</h2>
+          <span id="contador-ocorrencias" class="contador-badge">0</span>
+        </div>
 
-    </div>
-  </main>>
+        <div id="lista-ocorrencias" class="lista-cards-ocorrencias">
+          <!-- Cards inseridos dinamicamente pelo scripts/map.js -->
+        </div>
+      </section>
 
+    </aside>
+
+    <!-- Mapa Interativo OpenStreetMap -->
+    <section class="coluna-mapa">
+      <div id="mapa-osm"></div>
+    </section>
+
+  </main>
+
+  <!-- Script da API OpenStreetMap (Leaflet) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="../scripts/map.js"></script>
-
 </body>
 </html>

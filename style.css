@@ -1,332 +1,437 @@
-﻿body { 
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif; 
-  margin: 0; 
-  background: #faf9f5; 
-  color: #333; 
+﻿* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-nav { 
-  background: #2c3e50; 
-  padding: 15px 30px; 
-  display: flex;
-  justify-content: center; 
-  align-items: center;
-  position: relative; 
-}
-
-nav a {
-  text-decoration: none;
-}
-
-button { 
-  margin: 0 5px; 
-  padding: 10px 15px; 
-  border: none; 
-  border-radius: 5px; 
-  background: #ecf0f1; 
-  cursor: pointer; 
-  font-weight: bold; 
-  color: #333;
-}
-
-button:hover { 
-  background: #bdc3c7; 
-}
-
-button.ativo {
-  background: orange;
-  color: white;
-}
-
-.btn-login-nav {
-  position: absolute;
-  right: 30px; 
-}
-
-.conteudo-pagina { 
-  font-size: 1.2em;
-  padding: 40px 20px; 
-  text-align: center; 
-  max-width: 800px; 
-  margin: 0 auto; 
-}
-
-.tamanho-subtitulo {
-  font-size: 1.1rem;
-  text-align: left;
-  margin-bottom: 2px;
-  margin-left: 7px;
-  text-decoration: underline;
-  color: #2c3e50;
-}
-
-.lista-alinhada {
-  font-size: 1.1em;
-  text-align: left;
-  list-style-position: inside;
-  padding-left: 0;
-  margin-bottom: 2px;
-  color: #2c3e50;
-}
-
-.tamanho-texto {
-  font-size: 1.1rem;
-  margin-bottom: 2px;
-  text-align: justify;
-  color: #333;
-}
-
-.caixa-com-moldura {
-  border: 4px solid orange; 
-  padding: 15px;
-  border-radius: 15px;
-  margin-bottom: 5px;
-}
-
-.login-container {
-  background: #ffffff;
-  padding: 40px 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-  border: 1px solid #e2e8f0;
-  text-align: center;
-  width: 100%;
-  max-width: 350px;
-  margin: 40px auto; 
-}
-
-.login-container h2 {
-  color: #2c3e50;
-  margin-top: 0;
-  margin-bottom: 5px;
-}
-
-.login-container p {
-  color: #666;
-  font-size: 0.9em;
-  margin-bottom: 25px;
-}
-
-.login-container form {
+body.tela-mapa {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #eef2f6;
+  color: #1c3a57;
+  height: 100vh;
   display: flex;
   flex-direction: column;
-  gap: 15px; 
+  overflow: hidden;
 }
 
-.login-container input {
-  width: 100%;
-  padding: 12px;
-  border: 1.5px solid #ccc;
-  border-radius: 5px;
-  box-sizing: border-box;
-  font-size: 1rem;
+/* =========================================
+   BARRA SUPERIOR (HEADER)
+   ========================================= */
+.topo-navbar {
+  background-color: #1c3a57;
+  height: 68px;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  z-index: 1000;
 }
 
-.login-container input:focus {
-  outline: none;
-  border-color: #2c3e50;
+.topo-esquerda {
+  display: flex;
+  align-items: center;
+  gap: 24px;
 }
 
-.btn-login {
-  width: 100%;
-  background: #2c3e50; 
-  color: #fff;
-  padding: 12px;
-  border: none;
-  border-radius: 5px;
-  font-size: 1.1rem;
-  cursor: pointer;
-  font-weight: bold;
-  transition: background 0.3s;
-  margin: 0;
-}
-
-.btn-login:hover {
-  background: #1a252f;
-}
-
-.registro-link {
-  margin-top: 20px;
-  font-size: 0.9em;
-  color: #555;
-}
-
-.registro-link a {
-  color: orange;
+.marca-titulo {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 500;
   text-decoration: none;
-  font-weight: bold;
+  letter-spacing: -0.3px;
 }
 
-.registro-link a:hover {
+.caixa-busca {
+  background-color: #ffffff;
+  border-radius: 8px;
+  height: 38px;
+  width: 320px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icone-lupa {
+  color: #4b5563;
+  flex-shrink: 0;
+}
+
+.caixa-busca input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 0.9rem;
+  color: #1f2937;
+  background: transparent;
+}
+
+.caixa-busca input::placeholder {
+  color: #6b7280;
+}
+
+.btn-limpar-x {
+  background-color: #64748b;
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s;
+}
+
+.btn-limpar-x:hover {
+  background-color: #1e293b;
+}
+
+.topo-direita {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.nav-link {
+  color: #ffffff;
   text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 1rem;
+  font-weight: 400;
 }
 
-.decoracao-cacto-direito {
-  position: fixed;
-  bottom: -20px;       
-  right: -5px;         
-  width: 250px;        
-  z-index: -1;
-  pointer-events: none;
-  mix-blend-mode: multiply;
+.nav-link:hover {
   opacity: 0.85;
 }
 
-.decoracao-sol {
-  position: fixed;
-  bottom: 260px;       
-  right: 220px;        
-  width: 180px;        
-  z-index: -1;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  opacity: 0.75;
+.btn-entrar {
+  background-color: #ee4436;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 9px 22px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
 }
 
-.cadastro {
-  background: #ffffff;
-  padding: 40px 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-  border: 1px solid #e2e8f0;
-  text-align: center;
+.btn-entrar:hover {
+  background-color: #d63629;
+}
+
+/* =========================================
+   LAYOUT DIVIDIDO: PAINEL LATERAL + MAPA
+   ========================================= */
+.container-mapa-principal {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - 68px);
   width: 100%;
-  max-width: 350px;
-  margin: 0 auto;
-  margin-top: 50px;
 }
 
-.cadastro h2 {
-  color: #2c3e50;
-  margin-top: 0;
-  margin-bottom: 10px;
-}
-
-.cadastro p {
-  color: #666;
-  font-size: 0.9em;
-  margin-bottom: 25px;
-}
-
-.inputs-container {
+/* Painel Lateral Esquerdo */
+.painel-lateral {
+  width: 470px;
+  min-width: 420px;
+  max-width: 500px;
+  background-color: #eef2f6;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  width: 100%;
-  padding: 12px;
-  margin-bottom: 15px;
-  border: 1.5px solid #ccc;
-  border-radius: 5px;
-  box-sizing: border-box;
-  font-size: 1rem;
+  gap: 16px;
+  border-right: 1px solid #cbd5e1;
+  height: 100%;
 }
 
-.inputs-container input {
-  width: 80%;
-  height: 40px;
-  border: 1px solid #ccc;
-  border-radius: 3px;
-  padding-left: 10px;
+/* Grade das 2 caixas superiores: maior presença vertical (~42% da barra) */
+.grade-filtros-topo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  flex: 0.85;
+  min-height: 260px;
 }
 
-.btn-cadastro {
-  background-color: #2c3e50;
-  color: white;
+/* Estilo das caixas do painel (Filtro, Status e Ocorrências) */
+.caixa-painel {
+  background-color: #ffffff;
+  border: 1px solid #d5dfe9;
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 2px 10px rgba(28, 58, 87, 0.05);
+}
+
+.caixa-painel h2 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #1c3a57;
+  text-align: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #edf2f7;
+}
+
+/* Grade simétrica dos botões de Filtro e Status */
+.grupo-pills {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-content: center;
+}
+
+/* "Todos" ocupa a linha inteira no topo; "Resolvidas" fecha a base do Status simetricamente */
+.grupo-pills .btn-pill:first-child,
+#filtro-status .btn-pill:last-child {
+  grid-column: 1 / -1;
+}
+
+.btn-pill {
+  background-color: #759ee2;
+  color: #ffffff;
   border: none;
-  border-radius: 5px;
+  border-radius: 999px;
+  padding: 9px 10px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
 }
 
-.inputs-container input::placeholder {
-  font-size: 14px;
-  font-weight: 400;  
+.btn-pill:hover {
+  background-color: #5a87d6;
+  transform: translateY(-1px);
 }
 
-.entre-aqui {
-  color: #FFD700;
-  text-decoration: none;
-  font-weight: bold;
+.btn-pill.ativo {
+  background-color: #1c3a57;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(28, 58, 87, 0.22);
 }
 
-.conteudo-mapa {
-  padding: 40px 20px; 
-  text-align: center; 
-  max-width: 100%; 
-  margin: 0 auto; 
+/* Caixa Inferior de Ocorrências: um pouco menor (~58% da barra) */
+.caixa-ocorrencias {
+  flex: 1.15;
+  min-height: 0;
 }
 
-.titulo-principal {
-  font-size: 26px;
-  color: #2c3e50;
-  margin-bottom: 20px; 
-}
-
-.busca-container {
-  margin: 0 auto 30px auto; 
+.cabecalho-ocorrencias {
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.cabecalho-ocorrencias h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.contador-badge {
+  background-color: #e2e8f0;
+  color: #1c3a57;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.lista-cards-ocorrencias {
+  display: flex;
+  flex-direction: column;
   gap: 10px;
-  max-width: 750px; /* Mesma largura do mapa para ficarem alinhados */
-  width: 100%;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
-.busca-container input {
-  flex: 1; 
-  padding: 12px 15px;
-  border: 1px solid #ccc;
+/* Barra de rolagem discreta */
+.lista-cards-ocorrencias::-webkit-scrollbar {
+  width: 6px;
+}
+
+.lista-cards-ocorrencias::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lista-cards-ocorrencias::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 999px;
+}
+
+/* Card individual de ocorrência */
+.card-ocorrencia {
+  background-color: #f8fafc;
+  border: 1px solid #dce4ee;
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s, transform 0.15s;
+}
+
+.card-ocorrencia:hover {
+  background-color: #ffffff;
+  border-color: #759ee2;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(28, 58, 87, 0.08);
+}
+
+.card-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.badge-tipo {
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.badge-status {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
   border-radius: 6px;
-  font-size: 16px;
 }
 
-.btn-buscar {
-  background: #2c3e50; 
-  color: #fff;
-  padding: 12px 25px;
-  border-radius: 6px;
-  margin: 0; 
+.status-aberto {
+  background-color: #fee2e2;
+  color: #b91c1c;
 }
 
-.btn-buscar:hover {
-  background: #1a252f;
+.status-analise {
+  background-color: #fef3c7;
+  color: #b45309;
 }
 
-.layout-principal {
-  display: grid;
-  /* Cria 3 faixas: 1 espaço elástico (1fr), o mapa exato (750px), 1 espaço elástico (1fr) */
-  grid-template-columns: 1fr 750px 1fr; 
-  align-items: center; /* Centraliza o texto e o mapa VERTICALMENTE com perfeição */
-  width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
+.status-resolvidas {
+  background-color: #dcfce7;
+  color: #15803d;
 }
 
-.detalhes-ocorrencia {
-  justify-self: center; /* Este é o segredo para o gap ficar perfeitamente igual dos dois lados do texto! */
-  width: 100%;
-  max-width: 320px; 
-  text-align: left;
-  color: #333;
+.card-ocorrencia h3 {
+  font-size: 0.94rem;
+  color: #1c3a57;
+  margin-bottom: 4px;
 }
 
-.detalhes-ocorrencia h3 { font-size: 22px; margin-top: 0; margin-bottom: 25px; color: #2c3e50; }
-.detalhes-ocorrencia h4 { font-size: 18px; margin-bottom: 15px; }
-.detalhes-ocorrencia .descricao { font-size: 15px; line-height: 1.6; margin-bottom: 25px; color: #555; }
-.detalhes-ocorrencia p { margin: 12px 0; font-size: 15px; }
-
-#mapa-container { 
-  width: 100%;
-  height: 500px; 
-  position: relative;
-  overflow: hidden; 
-  border: 5px solid #2c3e50; 
-  border-radius: 15px; 
-  cursor: crosshair;
+.card-descricao {
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.4;
+  margin-bottom: 6px;
 }
 
-#mapa-container img {
-  width: 100%; 
+.card-local {
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.mensagem-vazia {
+  text-align: center;
+  color: #64748b;
+  font-size: 0.88rem;
+  padding: 24px 10px;
+}
+
+/* Coluna Direita: Mapa OpenStreetMap */
+.coluna-mapa {
+  flex: 1;
   height: 100%;
-  object-fit: cover;
-  display: block; 
-  pointer-events: none;
+  position: relative;
+}
+
+#mapa-osm {
+  width: 100%;
+  height: 100%;
+}
+
+/* Marcadores e Popups no OpenStreetMap */
+.pino-ocorrencia span {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.popup-conteudo h4 {
+  color: #1c3a57;
+  margin: 6px 0 4px 0;
+  font-size: 0.95rem;
+}
+
+.popup-conteudo p {
+  color: #334155;
+  font-size: 0.84rem;
+  margin-bottom: 6px;
+}
+
+/* =========================================
+   RESPONSIVIDADE (TABLET / CELULAR)
+   ========================================= */
+@media (max-width: 860px) {
+  body.tela-mapa {
+    height: auto;
+    overflow: auto;
+  }
+
+  .topo-navbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    gap: 12px;
+  }
+
+  .topo-esquerda {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .caixa-busca {
+    width: 100%;
+  }
+
+  .container-mapa-principal {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .painel-lateral {
+    width: 100%;
+    max-width: 100%;
+    min-width: unset;
+    height: auto;
+  }
+
+  .grade-filtros-topo {
+    flex: none;
+    min-height: auto;
+  }
+
+  .caixa-ocorrencias {
+    flex: none;
+    max-height: 360px;
+  }
+
+  .coluna-mapa {
+    height: 450px;
+  }
 }
