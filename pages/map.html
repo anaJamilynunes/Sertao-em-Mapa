@@ -211,6 +211,7 @@
               <span class="texto-categoria">Outros</span>
             </label>
           </div>
+
         </section>
 
         <section class="secao-filtro">
@@ -236,6 +237,7 @@
           </div>
         </section>
 
+
         <details class="secao-ocorrencias">
           <summary class="cabecalho-ocorrencias">
             <span class="cabecalho-ocorrencias-esq">
@@ -250,6 +252,17 @@
           <div id="lista-ocorrencias" class="lista-cards-ocorrencias"></div>
         </details>
       </div>
+
+      <div class = "painel-sair">
+            <button type = "button" id = "btn-sair" class = "btn-sair-painel" aria-label = "Sair do site">
+              <svg viewBox = "0 0 24 24" width = "20" height = "20" fill = "none" stroke = "currentColor" stroke-width = "2" stroke-linecap = "round" stroke-linejoin = "round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points = "16 17 21 12 16 7"></polyline>
+                <line x1 = "21" y1 = "12" x2 = "9" y2 = "12"></line>
+              </svg>
+              <span> Sair </span>
+            </button> 
+          </div>
     </aside>
 
     <section class="coluna-mapa">
@@ -288,6 +301,15 @@
       
     </section>
   </main>
+
+  <dialog id = "modal-sair" class="modal-sair" aria-labelledby="modal-sair-titulo">
+      <h3 id = "modal-sair-titulo"> Deseja sair do site? </h3>
+      <p> Você será desconectado do Sertão em Mapa. </p>
+      <div class = "modal-sair-acoes">
+        <button type = "button" id = "btn-cancelar-sair" class = "btn-modal btn-modal-secundario"> Cancelar </button>
+        <button type = "button" id = "btn-confirmar-sair" class = "btn-modal btn-modal-perigo"> Sair </button>
+      </div>
+    </dialog>
   
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="../scripts/map.js"></script>
