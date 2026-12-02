@@ -1,67 +1,82 @@
 const COORDENADAS_QUIXADA = [-4.9708, -39.0220];
 
-const ocorrencias = [
-  {
-    id: 1,
-    titulo: "Acúmulo de água na pista",
-    tipo: "Alagamento",
-    status: "Abertas",
-    endereco: "Rua Florêncio Lopes, Centro",
-    descricao: "Ponto crítico de alagamento em dias de chuva forte dificultando a passagem de pedestres e motos.",
-    lat: -4.9715,
-    lng: -39.0165
-  },
-  {
-    id: 2,
-    titulo: "Descarte irregular de lixo e entulho",
-    tipo: "Lixo acumulado",
-    status: "Em análise",
-    endereco: "Av. Plácido Castelo, Campo Velho",
-    descricao: "Acúmulo de resíduos domésticos e restos de obra obstruindo parte da calçada.",
-    lat: -4.9668,
-    lng: -39.0092
-  },
-  {
-    id: 3,
-    titulo: "Obra pública paralisada na esquina",
-    tipo: "Obra parada",
-    status: "Abertas",
-    endereco: "Rua José de Alencar, Centro",
-    descricao: "Intervenção de drenagem aberta há semanas sem sinalização adequada para motoristas.",
-    lat: -4.9694,
-    lng: -39.0142
-  },
-  {
-    id: 4,
-    titulo: "Rua sem iluminação pública à noite",
-    tipo: "Iluminação pública",
-    status: "Em análise",
-    endereco: "Av. José de Freitas Queiroz, Cedro",
-    descricao: "Três postes seguidos com lâmpadas apagadas deixando o trecho escuro para pedestres.",
-    lat: -4.9795,
-    lng: -39.0558
-  },
-  {
-    id: 5,
-    titulo: "Arco histórico danificado por caminhão",
-    tipo: "Outros",
-    status: "Abertas",
-    endereco: "Av. Presidente Vargas, Combate",
-    descricao: "Estrutura danificada na via exigindo sinalização e vistoria técnica.",
-    lat: -4.9742,
-    lng: -39.0195
-  },
-  {
-    id: 6,
-    titulo: "Mutirão de limpeza concluído",
-    tipo: "Lixo acumulado",
-    status: "Resolvidas",
-    endereco: "Rua Rodrigues Júnior, Irajá",
-    descricao: "Remoção de entulho acumulado próximo ao terreno baldio finalizada.",
-    lat: -4.9728,
-    lng: -39.0110
-  }
-];
+// const ocorrencias = [
+//   {
+//     id: 1,
+//     titulo: "Acúmulo de água na pista",
+//     tipo: "Alagamento",
+//     status: "Abertas",
+//     endereco: "Rua Florêncio Lopes, Centro",
+//     descricao: "Ponto crítico de alagamento em dias de chuva forte dificultando a passagem de pedestres e motos.",
+//     lat: -4.9715,
+//     lng: -39.0165
+//   },
+//   {
+//     id: 2,
+//     titulo: "Descarte irregular de lixo e entulho",
+//     tipo: "Lixo acumulado",
+//     status: "Em análise",
+//     endereco: "Av. Plácido Castelo, Campo Velho",
+//     descricao: "Acúmulo de resíduos domésticos e restos de obra obstruindo parte da calçada.",
+//     lat: -4.9668,
+//     lng: -39.0092
+//   },
+//   {
+//     id: 3,
+//     titulo: "Obra pública paralisada na esquina",
+//     tipo: "Obra parada",
+//     status: "Abertas",
+//     endereco: "Rua José de Alencar, Centro",
+//     descricao: "Intervenção de drenagem aberta há semanas sem sinalização adequada para motoristas.",
+//     lat: -4.9694,
+//     lng: -39.0142
+//   },
+//   {
+//     id: 4,
+//     titulo: "Rua sem iluminação pública à noite",
+//     tipo: "Iluminação pública",
+//     status: "Em análise",
+//     endereco: "Av. José de Freitas Queiroz, Cedro",
+//     descricao: "Três postes seguidos com lâmpadas apagadas deixando o trecho escuro para pedestres.",
+//     lat: -4.9795,
+//     lng: -39.0558
+//   },
+//   {
+//     id: 5,
+//     titulo: "Arco histórico danificado por caminhão",
+//     tipo: "Outros",
+//     status: "Abertas",
+//     endereco: "Av. Presidente Vargas, Combate",
+//     descricao: "Estrutura danificada na via exigindo sinalização e vistoria técnica.",
+//     lat: -4.9742,
+//     lng: -39.0195
+//   },
+//   {
+//     id: 6,
+//     titulo: "Mutirão de limpeza concluído",
+//     tipo: "Lixo acumulado",
+//     status: "Resolvidas",
+//     endereco: "Rua Rodrigues Júnior, Irajá",
+//     descricao: "Remoção de entulho acumulado próximo ao terreno baldio finalizada.",
+//     lat: -4.9728,
+//     lng: -39.0110
+//   }
+// ];
+
+const CHAVE_OCORRENCIAS = "ocorrencias-sertao";
+
+// Recupera as ocorrências salvas
+let ocorrencias = JSON.parse(
+    localStorage.getItem("ocorrencias") || "[]"
+);
+
+// Salva as ocorrências
+function salvarOcorrencias() {
+    localStorage.setItem(
+        CHAVE_OCORRENCIAS,
+        JSON.stringify(ocorrencias)
+    );
+}
 
 const categoriasConfig = {
   "Lixo acumulado": { cor: "#c94a15", letra: "L" },
@@ -183,7 +198,7 @@ const camadaMarcadores = L.layerGroup().addTo(mapa);
 let marcadorBusca = null;
 
 const tiposSelecionados = new Set(Object.keys(categoriasConfig));
-const statusSelecionados = new Set(["Abertas", "Em análise", "Resolvidas"]);
+const statusSelecionados = new Set(["Aberta", "Em análise", "Resolvidas"]);
 let termoBusca = "";
 
 function obterConfigCategoria(tipo) {
@@ -262,9 +277,30 @@ function atualizarTela() {
       <h4>${item.titulo}</h4>
       <p class="card-descricao">${item.descricao}</p>
       <span class="card-local">${item.endereco}</span>
+      
+      <label class="controle-resolucao">
+        <input
+          type="checkbox"
+          class="checkbox-resolucao"
+          ${item.status === "Resolvidas" ? "checked" : ""}
+        >
+        <span>
+          ${item.status === "Resolvidas"
+            ? "Ocorrência resolvida"
+            : "Marcar como resolvida"}
+        </span>
+      </label>
     `;
 
-    card.addEventListener("click", () => {
+    // add o check 
+
+    const checkbox = card.querySelector(".checkbox-resolucao");
+    checkbox.addEventListener("change", () => {
+      alterarStatusOcorrencia(item.id);
+    });
+
+    card.addEventListener("click", (evento) => {
+      if(evento.target.closest(".controle-resolucao")) return;
       mapa.flyTo([item.lat, item.lng], 16, { duration: 0.8 });
       marcador.openPopup();
     });
@@ -363,3 +399,42 @@ btnLimparBusca.addEventListener("click", () => {
 });
 
 atualizarTela();
+
+function alterarStatusOcorrencia(id) {
+    const ocorrencia = ocorrencias.find(
+        item => item.id === id
+    );
+
+    if (!ocorrencia) return;
+
+    ocorrencia.status =
+        ocorrencia.status === "Aberta"
+            ? "Resolvidas"
+            : "Aberta";
+
+    localStorage.setItem(
+        "ocorrencias",
+        JSON.stringify(ocorrencias)
+    );
+
+    atualizarTela();
+}
+
+// Registro de ocorrências
+
+function registrarOcorrencia(novaOcorrencia) {
+
+    ocorrencias.push(novaOcorrencia);
+    localStorage.setItem(
+        "ocorrencias",
+        JSON.stringify(ocorrencias)
+    );
+
+    atualizarTela();
+
+    mapa.flyTo(
+        [novaOcorrencia.lat, novaOcorrencia.lng],
+        16,
+        { duration: 0.8 }
+    );
+}
