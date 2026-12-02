@@ -107,6 +107,12 @@ body.tela-mapa {
   gap: 14px;
 }
 
+.menu-sobre-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
 .btn-info-site {
   width: 38px;
   height: 38px;
@@ -121,8 +127,63 @@ body.tela-mapa {
   transition: background-color 0.2s;
 }
 
-.btn-info-site:hover {
+.btn-info-site:hover,
+.menu-sobre-wrapper:hover .btn-info-site,
+.menu-sobre-wrapper:focus-within .btn-info-site {
   background-color: rgba(255, 255, 255, 0.24);
+}
+
+.menu-sobre-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 225px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(22, 50, 79, 0.18);
+  padding: 6px 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 1100;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+}
+
+.menu-sobre-dropdown::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.menu-sobre-wrapper:hover .menu-sobre-dropdown,
+.menu-sobre-wrapper:focus-within .menu-sobre-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.menu-sobre-item {
+  display: block;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1c3a57;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.menu-sobre-item:hover {
+  background-color: #eef2f6;
+  color: #16324f;
 }
 
 .btn-avatar-usuario {
@@ -506,4 +567,44 @@ body.tela-mapa {
   color: #334155;
   font-size: 0.83rem;
   margin-bottom: 6px;
+}
+
+.conteudo-pagina { 
+  font-size: 1.2em;
+  padding: 40px 20px; 
+  text-align: center; 
+  max-width: 800px; 
+  margin: 0 auto; 
+}
+
+.tamanho-subtitulo {
+  font-size: 1.1rem;
+  text-align: left;
+  margin-bottom: 2px;
+  margin-left: 7px;
+  text-decoration: underline;
+  color:#2c3e50
+}
+
+.lista-alinhada {
+  font-size: 1.1em;
+  text-align: left;
+  list-style-position: inside;
+  padding-left: 0;
+  margin-bottom: 2px;
+  color:#2c3e50
+}
+
+.tamanho-texto {
+  font-size: 1.1rem;
+  margin-bottom: 2px;
+  text-align: justify;
+  color:#333
+}
+
+.caixa-com-moldura {
+  border: 4px solid orange; 
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 5px;
 }

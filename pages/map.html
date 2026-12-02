@@ -32,13 +32,22 @@
     </div>
 
     <nav class="topo-direita">
-      <a href="about.html" class="btn-info-site" title="Sobre o site" aria-label="Sobre o site">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="12" y1="16" x2="12" y2="12"></line>
-          <line x1="12" y1="8" x2="12.01" y2="8"></line>
-        </svg>
-      </a>
+      <div class="menu-sobre-wrapper" id="menu-sobre-wrapper">
+        <a href="about.html" id="btn-menu-sobre" class="btn-info-site" title="Sobre o site" aria-label="Sobre o site" aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-menu-sobre">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </a>
+
+        <div id="dropdown-menu-sobre" class="menu-sobre-dropdown" role="menu">
+          <a href="about.html#sobre-projeto" class="menu-sobre-item" role="menuitem">Sobre o Projeto</a>
+          <a href="about.html#missao-visao-valores" class="menu-sobre-item" role="menuitem">Missão, Visão e Valores</a>
+          <a href="about.html#proposta-valor" class="menu-sobre-item" role="menuitem">Proposta de Valor</a>
+        </div>
+      </div>
+
       <a href="login.html" class="btn-avatar-usuario" title="Entrar" aria-label="Entrar">
         <!-- Quando houver login, dá pra trocar esse SVG pela <img> da foto do usuário -->
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

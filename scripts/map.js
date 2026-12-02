@@ -362,4 +362,17 @@ btnLimparBusca.addEventListener("click", () => {
   campoBusca.focus();
 });
 
+// Acessibilidade: atualiza aria-expanded ao passar o mouse no ícone (i)
+const menuSobreWrapper = document.getElementById("menu-sobre-wrapper");
+const btnMenuSobre = document.getElementById("btn-menu-sobre");
+
+if (menuSobreWrapper && btnMenuSobre) {
+  menuSobreWrapper.addEventListener("mouseenter", () => {
+    btnMenuSobre.setAttribute("aria-expanded", "true");
+  });
+  menuSobreWrapper.addEventListener("mouseleave", () => {
+    btnMenuSobre.setAttribute("aria-expanded", "false");
+  });
+}
+
 atualizarTela();
