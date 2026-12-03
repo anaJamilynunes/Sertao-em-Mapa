@@ -1,0 +1,140 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+
+
+body {
+  background:#767676;
+  color: #000000;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.card {
+  position: relative;
+  background: #ffffff;
+  width: 100%;
+  max-width: 535px;
+  border-radius: 26px;
+  padding: 60px 30px 30px;
+}
+
+.close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  background: none;
+  border: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font: bold 22px Arial, sans-serif;
+  color: #000000;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close:hover { background: #eee; }
+
+
+.tabs {
+  display: flex;
+  background: #ececec;
+  border-radius: 16px;
+  padding: 5px;
+  gap: 4px;
+}
+
+.tab {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #000000;
+  font: 16px Arial, sans-serif;
+  padding: 13px 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background:#ffffff;
+  font-weight: bold;
+}
+
+form { margin-top: 20px; }
+
+label {
+  display: block;
+  font: bold 15px Arial, Helvetica, sans-serif;
+  margin: 0 0 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+input {
+  width: 100%;
+  height: 47px;
+  border: 1px solid #d0d0d0;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #000000;
+  font-size: 16px;
+  font-family: inherit;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+  font-family: inherit;
+}
+
+input:focus,
+input:focus-visible {
+  border-color: #1c3a57;
+  box-shadow: 0 0 0 3px rgba(28, 58, 87, 0.2);
+}
+
+input.invalid { border-color: #b3261e; }
+
+.msg {
+  min-height: 18px;
+  margin: -8px 0 10px;
+  font-size: 14px;
+  color: #b3261e;
+}
+
+.msg.ok { color: #2e7d32; }
+
+.btn {
+  width: 100%;
+  height: 50px;
+  border: 0;
+  border-radius: 14px;
+  background: #1c3a57;
+  color: #fff;
+  font: bold 17px Arial, sans-serif;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn:hover { background: #244f76; }
+
+.btn:focus-visible,
+.tab:focus-visible,
+.close:focus-visible {
+  outline: 3px solid #1c3a57;
+  outline-offset: 2px;
+}

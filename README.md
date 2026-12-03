@@ -75,7 +75,49 @@ mapas de calor e sobreposição de dados) para apoiar os órgãos de gestão na
 priorização de recursos para situações urgentes.
 
 ## 6. SOLUÇÃO DO PROBLEMA IDENTIFICADO:
+
 Para solucionar o problema identificado — que consiste na falta de um canal oficial para a população denunciar, no acúmulo de problemas estruturais nas ruas da cidade e no desconhecimento dessas ocorrências por parte dos órgãos responsáveis —, o projeto Sertão em Mapa consolida-se como uma plataforma web colaborativa e geolocalizada voltada ao monitoramento urbano em tempo real. Por meio de uma interface interativa dividida pelos bairros do município, qualquer morador devidamente cadastrado pode apontar diretamente no mapa o local exato de ocorrências como pontos de alagamento, vias danificadas, descarte irregular de lixo, obras paralisadas ou falhas na iluminação pública. Cada registro reúne evidências visuais (fotos), descrição detalhada, categorização e coordenadas geográficas precisas, garantindo rastreabilidade e credibilidade às informações.
+
+## 7. FUNCIONALIDADES IMPLEMENTADAS.
+
+O site conta com um mapa interativo de toda a cidade de Quixadá, no qual os usuários podem visualizar diferentes regiões, selecionar pontos específicos e demarcar áreas que apresentam problemas de infraestrutura. A plataforma disponibiliza as seguintes funcionalidades:
+
+1. Registro de ocorrências: permite que os usuários registrem denúncias relacionadas aos problemas de infraestrutura encontrados na cidade, informando o local, o tipo de problema e uma descrição da situação.
+
+2. Mapeamento de problemas: por meio do mapa interativo, o usuário pode selecionar e demarcar uma determinada localização ou área da cidade onde existe algum problema, facilitando a identificação geográfica das ocorrências.
+
+3. Visualização de ocorrências: possibilita que os usuários visualizem os problemas já registrados por outras pessoas, identificando quais regiões apresentam maior quantidade de dificuldades relacionadas à infraestrutura.
+
+4. Filtros de pesquisa: permite filtrar as ocorrências de acordo com suas categorias, como iluminação pública, acúmulo de lixo, alagamentos, buracos nas vias e outros problemas urbanos, tornando a busca mais organizada.
+
+5. Cadastro e login de usuários: disponibiliza um sistema de criação de contas e autenticação, permitindo que os cidadãos tenham acesso às funcionalidades de registro e gerenciamento de suas ocorrências.
+
+6. Acompanhamento de ocorrências: permite acompanhar a situação dos problemas registrados, identificando se uma ocorrência ainda está pendente, em análise ou se já foi resolvida.
+
+## 8. INSTRUÇÕES DE USO:
+1. Barra de pesquisa: localizada na parte superior da tela, permite pesquisar ruas, bairros e localidades de Quixadá. Basta digitar o nome do local desejado para facilitar sua localização no mapa.
+
+2. Botão de filtros: localizado no canto superior esquerdo do mapa, permite acessar os filtros de ocorrências, facilitando a busca por problemas específicos de infraestrutura.
+
+3. Botão de informações: representado pelo ícone de informação (ⓘ), permite acessar informações e orientações sobre a plataforma.
+
+4. Ícone de usuário: localizado no canto superior direito, direciona o usuário às opções de login e cadastro de uma conta.
+
+5. Mapa interativo: ocupa a maior parte da tela e apresenta a representação geográfica de Quixadá, permitindo explorar bairros, ruas e localidades, além de visualizar as ocorrências registradas.
+
+6. Controles de aproximação: localizados no canto superior direito do mapa, os botões de (+) e (−) permitem aproximar ou afastar a visualização, facilitando a identificação de locais específicos.
+
+7. Registro de ocorrência: No canto inferior há um ícone para registrar a ocorrência, que permite registrar e descrever o tipo de problema na infraestrutura do determinado local onde você pesquisou na aba dentro do próprio registro de ocorrência.
+
+8. E por fim, o ícone de sair, localizado dentro da aba do filtro, que permite o usuário sair da plataforma e deixar seu login.
+
+## 9. FEEDBACK DA COMUNIDADE:
+O site foi apresentado a algumas pessoas, na maioria jovens, residentes de Quixadá, e algumas das criticas foram:
+1. Padronizar melhor as telas e as fontes do site.
+2. Houve elogios referentes a maneira como o site é direto e de fácil uso.
+3. Elogios a interface sem exagero de informações.
+4. Elogios ao mapa interativo.
+5. Sugestão de haver mais tipo de ocorrências no filtro, como buraco nas ruas.
 
 ## PARTICIPANTES:
 

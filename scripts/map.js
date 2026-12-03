@@ -1,67 +1,17 @@
 const COORDENADAS_QUIXADA = [-4.9708, -39.0220];
 
-const ocorrencias = [
-  {
-    id: 1,
-    titulo: "Acúmulo de água na pista",
-    tipo: "Alagamento",
-    status: "Abertas",
-    endereco: "Rua Florêncio Lopes, Centro",
-    descricao: "Ponto crítico de alagamento em dias de chuva forte dificultando a passagem de pedestres e motos.",
-    lat: -4.9715,
-    lng: -39.0165
-  },
-  {
-    id: 2,
-    titulo: "Descarte irregular de lixo e entulho",
-    tipo: "Lixo acumulado",
-    status: "Em análise",
-    endereco: "Av. Plácido Castelo, Campo Velho",
-    descricao: "Acúmulo de resíduos domésticos e restos de obra obstruindo parte da calçada.",
-    lat: -4.9668,
-    lng: -39.0092
-  },
-  {
-    id: 3,
-    titulo: "Obra pública paralisada na esquina",
-    tipo: "Obra parada",
-    status: "Abertas",
-    endereco: "Rua José de Alencar, Centro",
-    descricao: "Intervenção de drenagem aberta há semanas sem sinalização adequada para motoristas.",
-    lat: -4.9694,
-    lng: -39.0142
-  },
-  {
-    id: 4,
-    titulo: "Rua sem iluminação pública à noite",
-    tipo: "Iluminação pública",
-    status: "Em análise",
-    endereco: "Av. José de Freitas Queiroz, Cedro",
-    descricao: "Três postes seguidos com lâmpadas apagadas deixando o trecho escuro para pedestres.",
-    lat: -4.9795,
-    lng: -39.0558
-  },
-  {
-    id: 5,
-    titulo: "Arco histórico danificado por caminhão",
-    tipo: "Outros",
-    status: "Abertas",
-    endereco: "Av. Presidente Vargas, Combate",
-    descricao: "Estrutura danificada na via exigindo sinalização e vistoria técnica.",
-    lat: -4.9742,
-    lng: -39.0195
-  },
-  {
-    id: 6,
-    titulo: "Mutirão de limpeza concluído",
-    tipo: "Lixo acumulado",
-    status: "Resolvidas",
-    endereco: "Rua Rodrigues Júnior, Irajá",
-    descricao: "Remoção de entulho acumulado próximo ao terreno baldio finalizada.",
-    lat: -4.9728,
-    lng: -39.0110
-  }
-];
+const CHAVE_OCORRENCIAS = "ocorrencias";
+
+let ocorrencias = JSON.parse(
+  localStorage.getItem(CHAVE_OCORRENCIAS) || "[]"
+);
+
+function salvarOcorrencias() {
+  localStorage.setItem(
+    CHAVE_OCORRENCIAS,
+    JSON.stringify(ocorrencias)
+  );
+}
 
 const categoriasConfig = {
   "Lixo acumulado": { cor: "#c94a15", letra: "L" },
@@ -90,7 +40,7 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(mapa);
 
-// Contorno aproximado usado só se a API do IBGE estiver fora do ar
+// Contorno aproximado para o caso de a API do IBGE sair do ar
 const POLIGONO_FALLBACK_QUIXADA = {
   type: "Feature",
   geometry: {
@@ -127,7 +77,7 @@ function extrairAneisLatLng(geojson) {
 function renderizarLimiteQuixada(geojson) {
   const aneisExternos = extrairAneisLatLng(geojson);
 
-  // Polígono do mapa inteiro com Quixadá "recortada" no meio para escurecer o entorno
+  // Cobre o mapa inteiro com um recorte em Quixadá para escurecer apenas o entorno
   if (aneisExternos.length > 0) {
     const mundo = [
       [-90, -180],
@@ -262,9 +212,28 @@ function atualizarTela() {
       <h4>${item.titulo}</h4>
       <p class="card-descricao">${item.descricao}</p>
       <span class="card-local">${item.endereco}</span>
+
+      <label class="controle-resolucao">
+        <input
+          type="checkbox"
+          class="checkbox-resolucao"
+          ${item.status === "Resolvidas" ? "checked" : ""}
+        >
+        <span>
+          ${item.status === "Resolvidas"
+            ? "Ocorrência resolvida"
+            : "Marcar como resolvida"}
+        </span>
+      </label>
     `;
 
-    card.addEventListener("click", () => {
+    const checkbox = card.querySelector(".checkbox-resolucao");
+    checkbox.addEventListener("change", () => {
+      alterarStatusOcorrencia(item.id);
+    });
+
+    card.addEventListener("click", (evento) => {
+      if (evento.target.closest(".controle-resolucao")) return;
       mapa.flyTo([item.lat, item.lng], 16, { duration: 0.8 });
       marcador.openPopup();
     });
@@ -362,46 +331,198 @@ btnLimparBusca.addEventListener("click", () => {
   campoBusca.focus();
 });
 
-atualizarTela();
+const menuSobreWrapper = document.getElementById("menu-sobre-wrapper");
+const btnMenuSobre = document.getElementById("btn-menu-sobre");
+const overlaySobre = document.getElementById("overlay-sobre");
+const modalSobreSubtitulo = document.getElementById("modal-sobre-subtitulo");
+const modalSobreTitulo = document.getElementById("modal-sobre-titulo");
+const modalSobreCorpo = document.getElementById("modal-sobre-corpo");
+const btnFecharSobre = document.getElementById("btn-fechar-sobre");
+const btnEntendiSobre = document.getElementById("btn-entendi-sobre");
 
-/* REGISTRAR */
+const CONTEUDO_MODAL_SOBRE = {
+  historia: {
+    subtitulo: "Sobre o Projeto",
+    titulo: "História e Origem",
+    html: `
+      <p>
+        O <strong>Sertão em Mapa</strong> surgiu a partir da constatação de que a população do município de
+        <strong>Quixadá, Ceará</strong> enfrenta severos transtornos decorrentes do declínio da infraestrutura urbana,
+        agravados pela ausência de um canal oficial e acessível de comunicação.
+      </p>
+      <div class="modal-sobre-box">
+        <span class="modal-sobre-box-titulo">Como o projeto ganhou forma</span>
+        <ul class="modal-sobre-lista">
+          <li>Motivado pela necessidade de combater alagamentos recorrentes, vias danificadas, descarte irregular de resíduos e deficiência na iluminação pública.</li>
+          <li>Estruturado a partir de entrevistas diretas com moradores sobre os problemas mais persistentes, sua frequência e o impacto na rotina da comunidade.</li>
+          <li>Focado em facilitar a comunicação popular, permitindo apontar problemas no mapa, anexar fotos e acompanhar relatos de vizinhos.</li>
+        </ul>
+      </div>
+    `
+  },
+  mvv: {
+    subtitulo: "Sobre o Projeto",
+    titulo: "Missão, Visão e Valores",
+    html: `
+      <div class="modal-sobre-mvv-grid">
+        <div class="modal-sobre-mvv-item">
+          <strong>Missão</strong>
+          <p>
+            Centralizar as demandas cidadãs por meio da tecnologia, conectando de forma ágil e organizada a população
+            de Quixadá aos órgãos públicos competentes para a resolução de problemas urbanos.
+          </p>
+        </div>
+        <div class="modal-sobre-mvv-item">
+          <strong>Visão</strong>
+          <p>
+            Ser a principal plataforma de mobilização cidadã e gestão urbana colaborativa da região, fornecendo dados
+            agregados e mapeados para apoiar os órgãos na priorização de recursos para situações urgentes.
+          </p>
+        </div>
+        <div class="modal-sobre-mvv-item">
+          <strong>Valores</strong>
+          <ul class="modal-sobre-lista">
+            <li>Permitir que a população acesse informações sobre as ocorrências de forma simples e direta.</li>
+            <li>Evidenciar a insatisfação popular e mobilizar a gestão pública contra a inércia perante os problemas comunitários.</li>
+            <li>Ajudar os moradores a evitar rotas de risco, especialmente em períodos chuvosos, monitorando pontos críticos à saúde e à segurança.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  proposta: {
+    subtitulo: "Sobre o Projeto",
+    titulo: "Proposta de Valor",
+    html: `
+      <p>
+        O <strong>Sertão em Mapa</strong> resolve a falha na comunicação urbana ao unificar o fluxo de denúncias que
+        antes chegavam de forma fragmentada, transformando-as em um formato claro e consistente.
+      </p>
+      <div class="modal-sobre-box">
+        <span class="modal-sobre-box-titulo">Benefícios para a comunidade</span>
+        <ul class="modal-sobre-lista">
+          <li>Registro de ocorrências urbanas de forma anônima ou cadastrada, informando categorias, descrições e geolocalização.</li>
+          <li>Centralização de dados dispersos em um mapa interativo, auxiliando na prevenção de acidentes.</li>
+          <li>Visibilidade pública às queixas, ampliando a pressão social sobre os órgãos responsáveis.</li>
+          <li>Acompanhamento de cada ocorrência pela comunidade desde o registro até a sua resolução.</li>
+        </ul>
+      </div>
+    `
+  }
+};
 
-const form = document.getElementById('form');
-const msg = document.getElementById('msg');
-const campos = ['nome', 'email', 'senha', 'confirmar'];
+function abrirModalSobre(chave) {
+  const dados = CONTEUDO_MODAL_SOBRE[chave] || CONTEUDO_MODAL_SOBRE.historia;
+  if (!overlaySobre || !modalSobreSubtitulo || !modalSobreTitulo || !modalSobreCorpo) return;
 
-function mostrarErro(id, texto) {
-  campos.forEach(c => document.getElementById(c).classList.remove('invalid'));
-  msg.className = 'msg';
-  msg.textContent = texto;
-  if (id) {
-    const campo = document.getElementById(id);
-    campo.classList.add('invalid');
-    campo.focus();
+  modalSobreSubtitulo.textContent = dados.subtitulo;
+  modalSobreTitulo.textContent = dados.titulo;
+  modalSobreCorpo.innerHTML = dados.html;
+  overlaySobre.hidden = false;
+  modalSobreCorpo.scrollTop = 0;
+}
+
+function fecharModalSobre() {
+  if (overlaySobre) {
+    overlaySobre.hidden = true;
   }
 }
 
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
+if (menuSobreWrapper && btnMenuSobre) {
+  menuSobreWrapper.addEventListener("mouseenter", () => {
+    btnMenuSobre.setAttribute("aria-expanded", "true");
+  });
+  menuSobreWrapper.addEventListener("mouseleave", () => {
+    btnMenuSobre.setAttribute("aria-expanded", "false");
+  });
+  btnMenuSobre.addEventListener("click", () => {
+    abrirModalSobre("historia");
+  });
+}
 
-  const v = {};
-  campos.forEach(c => v[c] = document.getElementById(c).value.trim());
-
-  if (!v.nome) return mostrarErro('nome', 'Digite seu nome completo.');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return mostrarErro('email', 'Digite um e-mail válido.');
-  if (v.senha.length < 6) return mostrarErro('senha', 'A senha precisa ter pelo menos 6 caracteres.');
-  if (v.senha !== v.confirmar) return mostrarErro('confirmar', 'As senhas não coincidem.');
-
-  mostrarErro(null, '');
-  msg.className = 'msg ok';
-  msg.textContent = 'Conta realizada!';
-
+document.querySelectorAll(".menu-sobre-item[data-sobre]").forEach((botao) => {
+  botao.addEventListener("click", () => {
+    abrirModalSobre(botao.dataset.sobre);
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  });
 });
 
-document.getElementById('fechar').addEventListener('click', () => {
-  document.querySelector('.card').style.display = 'none';
+if (btnFecharSobre) {
+  btnFecharSobre.addEventListener("click", fecharModalSobre);
+}
+
+if (btnEntendiSobre) {
+  btnEntendiSobre.addEventListener("click", fecharModalSobre);
+}
+
+if (overlaySobre) {
+  overlaySobre.addEventListener("click", (e) => {
+    if (e.target === overlaySobre) {
+      fecharModalSobre();
+    }
+  });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && overlaySobre && !overlaySobre.hidden) {
+    fecharModalSobre();
+  }
 });
 
-document.getElementById('tabEntrar').addEventListener('click', () => {
-  window.location.href = 'login.html';
-});
+const modalSair = document.getElementById("modal-sair");
+const btnSair = document.getElementById("btn-sair");
+const btnCancelarSair = document.getElementById("btn-cancelar-sair");
+const btnConfirmarSair = document.getElementById("btn-confirmar-sair");
+
+if (btnSair && modalSair) {
+  btnSair.addEventListener("click", () => modalSair.showModal());
+}
+
+if (btnCancelarSair && modalSair) {
+  btnCancelarSair.addEventListener("click", () => modalSair.close());
+}
+
+if (modalSair) {
+  modalSair.addEventListener("click", (e) => {
+    if (e.target === modalSair) modalSair.close();
+  });
+}
+
+if (btnConfirmarSair) {
+  btnConfirmarSair.addEventListener("click", () => {
+    localStorage.removeItem("usuarioLogado");
+    sessionStorage.clear();
+    window.location.href = "login.html";
+  });
+}
+
+function alterarStatusOcorrencia(id) {
+  const ocorrencia = ocorrencias.find((item) => item.id === id);
+
+  if (!ocorrencia) return;
+
+  ocorrencia.status =
+    ocorrencia.status === "Resolvidas"
+      ? "Abertas"
+      : "Resolvidas";
+
+  salvarOcorrencias();
+  atualizarTela();
+}
+
+function registrarOcorrencia(novaOcorrencia) {
+  ocorrencias.push(novaOcorrencia);
+  salvarOcorrencias();
+
+  atualizarTela();
+
+  mapa.flyTo(
+    [novaOcorrencia.lat, novaOcorrencia.lng],
+    16,
+    { duration: 0.8 }
+  );
+}
+
+atualizarTela();
