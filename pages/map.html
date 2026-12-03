@@ -33,13 +33,22 @@
     </div>
 
     <nav class="topo-direita">
-      <a href="about.html" class="btn-info-site" title="Sobre o site" aria-label="Sobre o site">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="12" y1="16" x2="12" y2="12"></line>
-          <line x1="12" y1="8" x2="12.01" y2="8"></line>
-        </svg>
-      </a>
+      <div class="menu-sobre-wrapper" id="menu-sobre-wrapper">
+        <button type="button" id="btn-menu-sobre" class="btn-info-site" title="Sobre o site" aria-label="Sobre o site" aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-menu-sobre">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </button>
+
+        <div id="dropdown-menu-sobre" class="menu-sobre-dropdown" role="menu">
+          <button type="button" class="menu-sobre-item" role="menuitem" data-sobre="historia">História e Origem</button>
+          <button type="button" class="menu-sobre-item" role="menuitem" data-sobre="mvv">Missão, Visão e Valores</button>
+          <button type="button" class="menu-sobre-item" role="menuitem" data-sobre="proposta">Proposta de Valor</button>
+        </div>
+      </div>
+
       <a href="login.html" class="btn-avatar-usuario" title="Entrar" aria-label="Entrar">
         <!-- Quando houver login, dá pra trocar esse SVG pela <img> da foto do usuário -->
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -261,7 +270,7 @@
                 <line x1 = "21" y1 = "12" x2 = "9" y2 = "12"></line>
               </svg>
               <span> Sair </span>
-            </button> 
+            </button>
           </div>
     </aside>
 
@@ -281,26 +290,52 @@
         type="button"
         id="btn-adicionar-ocorrencia"
         class="btn-flutuante-ocorrencia"
-        aria-label="Adicionar ocorrência"
-        title="Adicionar ocorrência"
+        aria-label="Registrar ocorrência"
+        title="Registrar ocorrência"
       >
         <svg
           viewBox="0 0 24 24"
-          width="24"
-          height="24"
+          width="18"
+          height="18"
           fill="none"
           stroke="currentColor"
-          stroke-width="2.2"
+          stroke-width="2.4"
           stroke-linecap="round"
           stroke-linejoin="round"
+          aria-hidden="true"
         >
           <line x1="12" y1="5" x2="12" y2="19"></line>
           <line x1="5" y1="12" x2="19" y2="12"></line>
         </svg>
+        <span>Registrar ocorrência</span>
       </button>
-      
+
     </section>
   </main>
+
+  <!-- Modal Informativo (Sobre o Projeto / MVV / Proposta de Valor) -->
+  <div id="overlay-sobre" class="overlay-sobre" hidden>
+    <section class="modal-sobre" role="dialog" aria-modal="true" aria-labelledby="modal-sobre-titulo">
+      <div class="modal-sobre-cabecalho">
+        <div>
+          <span id="modal-sobre-subtitulo" class="modal-sobre-eyebrow">SOBRE O PROJETO</span>
+          <h2 id="modal-sobre-titulo" class="modal-sobre-titulo">Sertão em Mapa</h2>
+        </div>
+        <button type="button" id="btn-fechar-sobre" class="btn-fechar-sobre" aria-label="Fechar janela">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="modal-sobre-corpo" class="modal-sobre-corpo"></div>
+
+      <div class="modal-sobre-rodape">
+        <button type="button" id="btn-entendi-sobre" class="btn-entendi-sobre">Entendi</button>
+      </div>
+    </section>
+  </div>
 
   <dialog id = "modal-sair" class="modal-sair" aria-labelledby="modal-sair-titulo">
       <h3 id = "modal-sair-titulo"> Deseja sair do site? </h3>
@@ -310,7 +345,7 @@
         <button type = "button" id = "btn-confirmar-sair" class = "btn-modal btn-modal-perigo"> Sair </button>
       </div>
     </dialog>
-  
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="../scripts/map.js"></script>
   <script src="../scripts/registro-ocorrencia.js"></script>
