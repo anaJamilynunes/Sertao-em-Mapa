@@ -71,116 +71,6 @@
         </button>
       </div>
 
-      <!-- Forms de registro -->
-      <div id="overlay-ocorrencia" class="overlay-ocorrencia" hidden>
-
-          <section class="modal-ocorrencia"
-                  role="dialog"
-                  aria-modal="true"
-                  aria-labelledby="titulo-ocorrencia">
-
-              <button type="button"
-                      id="btn-fechar-ocorrencia"
-                      class="btn-fechar-modal"
-                      aria-label="Fechar formulário">
-                  &times;
-              </button>
-
-              <h2 id="titulo-ocorrencia">Registrar ocorrência</h2>
-
-              <form id="form-ocorrencia">
-
-                  <fieldset class="grupo-formulario">
-                      <legend>Título</legend>
-
-                      <input
-                          type="text"
-                          id="titulo-registro"
-                          placeholder="Título da ocorrência"
-                          required
-                      ></input>
-                  </fieldset>
-
-                  <fieldset class="grupo-formulario">
-                      <legend>Local da ocorrência</legend>
-
-                      <label for="busca-local-ocorrencia">Endereço</label>
-
-                      <div class="campo-busca-local">
-                          <input
-                              type="text"
-                              id="busca-local-ocorrencia"
-                              placeholder="Rua, número ou bairro"
-                              autocomplete="off"
-                              required
-                          >
-
-                          <button type="button" id="btn-buscar-local">
-                              Buscar
-                          </button>
-                      </div>
-
-                      <div id="resultados-local" class="resultados-local"></div>
-
-                      <div id="local-selecionado"
-                          class="local-selecionado"
-                          hidden>
-                          <span>✓ Local selecionado</span>
-                          <p id="endereco-confirmado"></p>
-                      </div>
-                  </fieldset>
-
-                  <fieldset class="grupo-formulario">
-                      <legend>Tipo</legend>
-
-                      <div class="opcoes-tipo">
-
-                          <input type="radio" name="tipo"
-                                id="tipo-alagamento"
-                                value="Alagamento" required>
-                          <label for="tipo-alagamento">Alagamento</label>
-
-                          <input type="radio" name="tipo"
-                                id="tipo-lixo"
-                                value="Lixo acumulado">
-                          <label for="tipo-lixo">Lixo acumulado</label>
-
-                          <input type="radio" name="tipo"
-                                id="tipo-obra"
-                                value="Obra parada">
-                          <label for="tipo-obra">Obra parada</label>
-
-                          <input type="radio" name="tipo"
-                                id="tipo-iluminacao"
-                                value="Iluminação pública">
-                          <label for="tipo-iluminacao">Iluminação pública</label>
-
-                          <input type="radio" name="tipo"
-                                id="tipo-outros"
-                                value="Outros">
-                          <label for="tipo-outros">Outros</label>
-
-                      </div>
-                  </fieldset>
-
-                  <fieldset class="grupo-formulario">
-                      <legend>Descrição</legend>
-
-                      <textarea
-                          id="descricao-ocorrencia"
-                          placeholder="O que está acontecendo?"
-                          required
-                      ></textarea>
-                  </fieldset>
-
-                  <button type="submit" class="btn-enviar-ocorrencia">
-                      Enviar ocorrência
-                  </button>
-
-              </form>
-          </section>
-      </div>
-
       <div class="painel-conteudo">
         <section class="secao-filtro">
           <h3 class="titulo-secao">Ocorrências</h3>
@@ -312,6 +202,115 @@
 
     </section>
   </main>
+
+  <!-- Forms de registro -->
+  <div id="overlay-ocorrencia" class="overlay-ocorrencia" hidden>
+    <section class="modal-ocorrencia"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-ocorrencia">
+
+        <button type="button"
+                id="btn-fechar-ocorrencia"
+                class="btn-fechar-modal"
+                aria-label="Fechar formulário">
+            &times;
+        </button>
+
+        <h2 id="titulo-ocorrencia">Registrar ocorrência</h2>
+
+        <form id="form-ocorrencia">
+
+            <fieldset class="grupo-formulario">
+                <legend>Título</legend>
+
+                <input
+                    type="text"
+                    id="titulo-registro"
+                    placeholder="Título da ocorrência"
+                    required
+                >
+            </fieldset>
+
+            <fieldset class="grupo-formulario">
+                <legend>Local da ocorrência</legend>
+
+                <label for="busca-local-ocorrencia">Endereço</label>
+
+                <div class="campo-busca-local">
+                    <input
+                        type="text"
+                        id="busca-local-ocorrencia"
+                        placeholder="Rua, número ou bairro"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="button" id="btn-buscar-local">
+                        Buscar
+                    </button>
+                </div>
+
+                <div id="resultados-local" class="resultados-local"></div>
+
+                <div id="local-selecionado"
+                    class="local-selecionado"
+                    hidden>
+                    <span>✓ Local selecionado</span>
+                    <p id="endereco-confirmado"></p>
+                </div>
+            </fieldset>
+
+            <fieldset class="grupo-formulario">
+                <legend>Tipo</legend>
+
+                <div class="opcoes-tipo">
+
+                    <input type="radio" name="tipo"
+                          id="tipo-alagamento"
+                          value="Alagamento" required>
+                    <label for="tipo-alagamento">Alagamento</label>
+
+                    <input type="radio" name="tipo"
+                          id="tipo-lixo"
+                          value="Lixo acumulado">
+                    <label for="tipo-lixo">Lixo acumulado</label>
+
+                    <input type="radio" name="tipo"
+                          id="tipo-obra"
+                          value="Obra parada">
+                    <label for="tipo-obra">Obra parada</label>
+
+                    <input type="radio" name="tipo"
+                          id="tipo-iluminacao"
+                          value="Iluminação pública">
+                    <label for="tipo-iluminacao">Iluminação pública</label>
+
+                    <input type="radio" name="tipo"
+                          id="tipo-outros"
+                          value="Outros">
+                    <label for="tipo-outros">Outros</label>
+
+                </div>
+            </fieldset>
+
+            <fieldset class="grupo-formulario">
+                <legend>Descrição</legend>
+
+                <textarea
+                    id="descricao-ocorrencia"
+                    placeholder="O que está acontecendo?"
+                    required
+                ></textarea>
+            </fieldset>
+
+            <button type="submit" class="btn-enviar-ocorrencia">
+                Enviar ocorrência
+            </button>
+
+        </form>
+    </section>
+  </div>
 
   <!-- Modal Informativo (Sobre o Projeto / MVV / Proposta de Valor) -->
   <div id="overlay-sobre" class="overlay-sobre" hidden>
