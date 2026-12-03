@@ -37,7 +37,6 @@ function inicializarFormularioOcorrencia() {
 
     btnFechar.addEventListener("click", fecharModal);
 
-    // Fecha ao clicar fora do formulário
     overlay.addEventListener("click", (evento) => {
         if (evento.target === overlay) {
             fecharModal();
@@ -76,7 +75,6 @@ function inicializarFormularioOcorrencia() {
                 return;
             }
 
-            // Exibe os endereços encontrados
             dados.forEach((local) => {
                 const resultado = document.createElement("button");
 
@@ -113,8 +111,6 @@ function inicializarFormularioOcorrencia() {
         resultadosLocal.innerHTML = "";
     }
 
-
-    // Eventos da busca
     btnBuscar.addEventListener("click", buscarEndereco);
 
     campoLocal.addEventListener("keydown", (evento) => {
@@ -124,8 +120,7 @@ function inicializarFormularioOcorrencia() {
         }
     });
 
-
-    // Se o usuário alterar o endereço, precisa selecionar novamente
+    // Se o usuário mudar o endereço digitado, limpa a seleção para que ele escolha um ponto válido novamente
     campoLocal.addEventListener("input", () => {
         coordenadasSelecionadas = null;
         enderecoSelecionado = null;
@@ -134,12 +129,9 @@ function inicializarFormularioOcorrencia() {
 
     });
 
-
-    // Enviar a ocorrencia
     form.addEventListener("submit", (evento) => {
         evento.preventDefault();
 
-        //testes e verificações
         const tipoSelecionado = form.querySelector(
             'input[name="tipo"]:checked'
         );
@@ -163,7 +155,6 @@ function inicializarFormularioOcorrencia() {
             lng: coordenadasSelecionadas.lng
         };
 
-        // Envia os dados para o mapa
         registrarOcorrencia(novaOcorrencia);
         fecharModal();
     });

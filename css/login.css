@@ -1,4 +1,3 @@
-/*base login*/
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 
@@ -65,7 +64,7 @@ form { margin-top: 20px; }
 
 label {
   display: block;
-  font: bold 15px "Times New Roman", Times, serif;
+  font: bold 15px Arial, Helvetica, sans-serif;
   margin: 0 0 6px;
 }
 input {
@@ -81,8 +80,8 @@ input {
   outline: none;
 }
 input:focus-visible {
-  border-color:#c4410c;
-  box-shadow: 0 0 0 3px rgba(196, 65, 12, .25);
+  border-color: #1c3a57;
+  box-shadow: 0 0 0 3px rgba(28, 58, 87, 0.2);
 }
 
 .msg {
@@ -99,21 +98,22 @@ input:focus-visible {
   height: 50px;
   border: 0;
   border-radius: 14px;
-  background: #c4410c;
+  background: #1c3a57;
   color: #fff;
   font: bold 17px Arial, sans-serif;
   cursor: pointer;
+  transition: background 0.2s;
 }
 
-.btn:hover { background: #a93609; }
+.btn:hover { background: #244f76; }
 
 .btn:focus-visible,
 .tab:focus-visible,
 .close:focus-visible {
-  outline: 3px solid #c4410c;
+  outline: 3px solid #1c3a57;
   outline-offset: 2px;
 }
-/*navbar*/
+
 nav{
     display: flex;
     justify-content: center;
@@ -143,7 +143,6 @@ nav button.ativo {
     padding: 40px 16px;
 }
 
-/* cartão (página de login e modal)*/
 .login-container,
 .modal {
     position: relative;
@@ -158,7 +157,6 @@ nav button.ativo {
     margin-bottom: 24px;
 }
 
-/*overlay do modal*/
 .modal-overlay{
     position: fixed;
     inset: 0;
@@ -173,31 +171,6 @@ nav button.ativo {
     padding-top: 64px;
 }
 
-/* ===== Botão X (fechar) ===== */
-/* .btn-fechar {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  font-size: 20px;
-  line-height: 1;
-  color: #444;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.btn-fechar:hover {
-  background: #eee;
-  color: #000;
-} */
-
-/* ===== Abas (Entrar / Criar conta) ===== */
 .abas {
   display: flex;
   gap: 6px;
@@ -222,7 +195,6 @@ nav button.ativo {
   font-weight: bold;
 }
 
-/* ===== Formulário ===== */
 label {
   display: block;
   font-weight: bold;
@@ -241,17 +213,19 @@ input {
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-/* na página de login (sem label) os inputs ficam empilhados */
+input::placeholder {
+  font-family: inherit;
+}
+
 #form-login input {
   margin-bottom: 14px;
 }
 
 input:focus {
-  border-color: #c5410c;
-  box-shadow: 0 0 0 3px rgba(197, 65, 12, 0.15);
+  border-color: #1c3a57;
+  box-shadow: 0 0 0 3px rgba(28, 58, 87, 0.2);
 }
 
-/* ===== Botão principal (laranja) ===== */
 .btn-login,
 .btn-principal {
   width: 100%;
@@ -259,7 +233,7 @@ input:focus {
   padding: 18px;
   border: none;
   border-radius: 16px;
-  background: #c5410c;
+  background: #1c3a57;
   color: #fff;
   font-size: 20px;
   font-weight: bold;
@@ -269,10 +243,9 @@ input:focus {
 
 .btn-login:hover,
 .btn-principal:hover {
-  background: #a83509;
+  background: #244f76;
 }
 
-/* ===== Link de registro ===== */
 .registro-link {
   margin-top: 20px;
   text-align: center;
@@ -280,7 +253,7 @@ input:focus {
 }
 
 .registro-link a {
-  color: #c5410c;
+  color: #1c3a57;
   font-weight: bold;
   text-decoration: none;
 }

@@ -1,4 +1,4 @@
-﻿* {
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -193,7 +193,6 @@ body.tela-mapa {
   color: #16324f;
 }
 
-/* Modal Informativo (Sobre) */
 .overlay-sobre {
   position: fixed;
   inset: 0;
@@ -792,8 +791,6 @@ body.tela-mapa {
   margin-bottom: 5px;
 }
 
-/* area adicionar ocorrência */
-
 .btn-flutuante-ocorrencia {
   position: absolute;
   right: 1.25rem;
@@ -833,7 +830,6 @@ body.tela-mapa {
   flex-shrink: 0;
 }
 
-/* style p/ o checkbox de ocorrencia concluida */
 .controle-resolucao {
   display: flex;
   align-items: center;
@@ -857,8 +853,6 @@ body.tela-mapa {
   color: #56866a;
   font-weight: 600;
 }
-
-/* painel de sair */
 
 .painel-sair {
   padding: 12px 16px;

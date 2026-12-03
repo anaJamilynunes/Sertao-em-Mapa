@@ -6,7 +6,7 @@
   <title>Sertão em Mapa</title>
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../css/map.css">
   <link rel="stylesheet" href="../css/registro-ocorrencia.css">
 </head>
 <body class="tela-mapa">
@@ -50,7 +50,7 @@
       </div>
 
       <a href="login.html" class="btn-avatar-usuario" title="Entrar" aria-label="Entrar">
-        <!-- Quando houver login, dá pra trocar esse SVG pela <img> da foto do usuário -->
+        <!-- Quando o login estiver funcionando, dá pra trocar esse SVG pela foto do usuário -->
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="8" r="4"></circle>
           <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
@@ -175,7 +175,6 @@
       </button>
       <div id="mapa-osm"></div>
 
-      <!-- Add registro -->
       <button
         type="button"
         id="btn-adicionar-ocorrencia"
@@ -203,7 +202,6 @@
     </section>
   </main>
 
-  <!-- Forms de registro -->
   <div id="overlay-ocorrencia" class="overlay-ocorrencia" hidden>
     <section class="modal-ocorrencia"
             role="dialog"
@@ -312,7 +310,6 @@
     </section>
   </div>
 
-  <!-- Modal Informativo (Sobre o Projeto / MVV / Proposta de Valor) -->
   <div id="overlay-sobre" class="overlay-sobre" hidden>
     <section class="modal-sobre" role="dialog" aria-modal="true" aria-labelledby="modal-sobre-titulo">
       <div class="modal-sobre-cabecalho">

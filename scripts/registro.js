@@ -1,5 +1,3 @@
-/* REGISTRAR */
-
 const form = document.getElementById('form');
 const msg = document.getElementById('msg');
 const campos = ['nome', 'email', 'senha', 'confirmar'];

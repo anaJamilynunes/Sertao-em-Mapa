@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Criar conta</title>
-  <link rel="stylesheet" href="../scripts/registro.css">
+  <link rel="stylesheet" href="../css/registro.css">
 </head>
 <body>
   <div class="card" role="dialog" aria-labelledby="titulo">
@@ -15,17 +15,17 @@
     </div>
 
     <form id="form" novalidate>
-      <label for="nome">Nome completo</label>
-      <input id="nome" type="text" autocomplete="name">
+      <label for="nome" class="sr-only">Nome completo</label>
+      <input id="nome" type="text" placeholder="Nome completo" autocomplete="name">
 
-      <label for="email">E-mail</label>
-      <input id="email" type="email" autocomplete="email">
+      <label for="email" class="sr-only">E-mail</label>
+      <input id="email" type="email" placeholder="E-mail" autocomplete="email">
 
-      <label for="senha">Senha</label>
-      <input id="senha" type="password" autocomplete="new-password">
+      <label for="senha" class="sr-only">Senha</label>
+      <input id="senha" type="password" placeholder="Senha" autocomplete="new-password">
 
-      <label for="confirmar">Confirmar senha</label>
-      <input id="confirmar" type="password" autocomplete="new-password">
+      <label for="confirmar" class="sr-only">Confirmar senha</label>
+      <input id="confirmar" type="password" placeholder="Confirmar senha" autocomplete="new-password">
 
       <div class="msg" id="msg" role="alert"></div>
       <button class="btn" type="submit">Criar conta</button>

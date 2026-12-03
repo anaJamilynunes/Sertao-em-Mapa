@@ -2,12 +2,10 @@ const COORDENADAS_QUIXADA = [-4.9708, -39.0220];
 
 const CHAVE_OCORRENCIAS = "ocorrencias";
 
-// Recupera as ocorrências salvas
 let ocorrencias = JSON.parse(
   localStorage.getItem(CHAVE_OCORRENCIAS) || "[]"
 );
 
-// Salva as ocorrências
 function salvarOcorrencias() {
   localStorage.setItem(
     CHAVE_OCORRENCIAS,
@@ -42,7 +40,7 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(mapa);
 
-// Contorno aproximado usado só se a API do IBGE estiver fora do ar
+// Contorno aproximado para o caso de a API do IBGE sair do ar
 const POLIGONO_FALLBACK_QUIXADA = {
   type: "Feature",
   geometry: {
@@ -79,7 +77,7 @@ function extrairAneisLatLng(geojson) {
 function renderizarLimiteQuixada(geojson) {
   const aneisExternos = extrairAneisLatLng(geojson);
 
-  // Polígono do mapa inteiro com Quixadá "recortada" no meio para escurecer o entorno
+  // Cobre o mapa inteiro com um recorte em Quixadá para escurecer apenas o entorno
   if (aneisExternos.length > 0) {
     const mundo = [
       [-90, -180],
@@ -473,7 +471,6 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-/* sair */
 const modalSair = document.getElementById("modal-sair");
 const btnSair = document.getElementById("btn-sair");
 const btnCancelarSair = document.getElementById("btn-cancelar-sair");
@@ -515,7 +512,6 @@ function alterarStatusOcorrencia(id) {
   atualizarTela();
 }
 
-// Registro de ocorrências
 function registrarOcorrencia(novaOcorrencia) {
   ocorrencias.push(novaOcorrencia);
   salvarOcorrencias();

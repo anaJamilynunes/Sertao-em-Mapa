@@ -223,7 +223,6 @@
     background: #df5832;
 }
 
-/* responsividade*/
 @media (max-width: 480px) {
     .modal-ocorrencia {
         padding: 28px 18px 20px;
