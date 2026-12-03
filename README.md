@@ -25,10 +25,13 @@ as perguntas haviam:
     ● Com qual frequência esses problemas ocorrem na sua região?
 
 Link do documento com todas as perguntas referentes a entrevista: 
-[https://docs.google.com/document/d/1yA0aszbiiK6D1xH92WJ9Fkxm_trcFlz4o7b_TJbDx98/edit?usp=drive_link](URL)
+https://docs.google.com/document/d/15oGZKJA9MlpxA9MPQ4JsZuuiTT83p2VcuOTBqtZAYqc/edit?usp=sharing
 
 Link do formulário criado com algumas perguntas: 
-[https://docs.google.com/forms/d/e/1FAIpQLSerCcTgarWp8YWpYhplpcjB3TeU4A98qId76UzrIl_oeK4WIA/viewform?usp=header](URL)
+https://docs.google.com/forms/d/e/1FAIpQLSerCcTgarWp8YWpYhplpcjB3TeU4A98qId76UzrIl_oeK4WIA/viewform?usp=dialog
+
+Link da planilha com as respostas do formulario:
+https://docs.google.com/spreadsheets/d/1iBCQ1ZcrZE5D4e2nIXr358YYKL4Y4mEgmnuhNV06xms/edit?usp=sharing
 
 Também foram realizadas perguntas acerca da plataforma, elas consistiam em:
     ● Se existisse um aplicativo/plataforma nacional ou regional onde você pudesse
@@ -124,23 +127,29 @@ O site foi apresentado a algumas pessoas, na maioria jovens, residentes de Quixa
 1. ANA BEATRIZ PEREIRA CAPISTRANO 
 - CIÊNCIA DA COMPUTAÇÃO.
 - 583037.
+- Trizur.
 
 2. ANA JAMILY NUNES DA SILVA 
 - CIÊNCIA DA COMPUTAÇÃO.
 - 579542.
+- anaJamilynunes.
 
 3. ANTONIA TAYNA VITORIA DE LIMA FRANCO 
 - SISTEMAS DE INFORMAÇÃO.
 - 605063.
-
+- lftayna.
+  
 4. LUCAS ROBERTO OLIVEIRA DE SOUSA 
 - ENGENHARIA DE SOFTWARE.
 - 592672.
+- llucasr9.
 
 5. VINICIUS GARCIA DE LIMA FERREIRA 
 - SISTEMAS DE INFORMAÇÃO.
 - 609418.
+- garciaferreira
 
 6. CARLOS EDUARDO SILVA ANDRADE 
 - REDES DE COMPUTADORES.
-- 581735.
+- 581735
+- CaduAndradee
