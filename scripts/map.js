@@ -362,9 +362,102 @@ btnLimparBusca.addEventListener("click", () => {
   campoBusca.focus();
 });
 
-// Acessibilidade: atualiza aria-expanded ao passar o mouse no ícone (i)
 const menuSobreWrapper = document.getElementById("menu-sobre-wrapper");
 const btnMenuSobre = document.getElementById("btn-menu-sobre");
+const overlaySobre = document.getElementById("overlay-sobre");
+const modalSobreSubtitulo = document.getElementById("modal-sobre-subtitulo");
+const modalSobreTitulo = document.getElementById("modal-sobre-titulo");
+const modalSobreCorpo = document.getElementById("modal-sobre-corpo");
+const btnFecharSobre = document.getElementById("btn-fechar-sobre");
+const btnEntendiSobre = document.getElementById("btn-entendi-sobre");
+
+const CONTEUDO_MODAL_SOBRE = {
+  historia: {
+    subtitulo: "Sobre o Projeto",
+    titulo: "História e Origem",
+    html: `
+      <p>
+        O <strong>Sertão em Mapa</strong> surgiu a partir da constatação de que a população do município de
+        <strong>Quixadá, Ceará</strong> enfrenta severos transtornos decorrentes do declínio da infraestrutura urbana,
+        agravados pela ausência de um canal oficial e acessível de comunicação.
+      </p>
+      <div class="modal-sobre-box">
+        <span class="modal-sobre-box-titulo">Como o projeto ganhou forma</span>
+        <ul class="modal-sobre-lista">
+          <li>Motivado pela necessidade de combater alagamentos recorrentes, vias danificadas, descarte irregular de resíduos e deficiência na iluminação pública.</li>
+          <li>Estruturado a partir de entrevistas diretas com moradores sobre os problemas mais persistentes, sua frequência e o impacto na rotina da comunidade.</li>
+          <li>Focado em facilitar a comunicação popular, permitindo apontar problemas no mapa, anexar fotos e acompanhar relatos de vizinhos.</li>
+        </ul>
+      </div>
+    `
+  },
+  mvv: {
+    subtitulo: "Sobre o Projeto",
+    titulo: "Missão, Visão e Valores",
+    html: `
+      <div class="modal-sobre-mvv-grid">
+        <div class="modal-sobre-mvv-item">
+          <strong>Missão</strong>
+          <p>
+            Centralizar as demandas cidadãs por meio da tecnologia, conectando de forma ágil e organizada a população
+            de Quixadá aos órgãos públicos competentes para a resolução de problemas urbanos.
+          </p>
+        </div>
+        <div class="modal-sobre-mvv-item">
+          <strong>Visão</strong>
+          <p>
+            Ser a principal plataforma de mobilização cidadã e gestão urbana colaborativa da região, fornecendo dados
+            agregados e mapeados para apoiar os órgãos na priorização de recursos para situações urgentes.
+          </p>
+        </div>
+        <div class="modal-sobre-mvv-item">
+          <strong>Valores</strong>
+          <ul class="modal-sobre-lista">
+            <li>Permitir que a população acesse informações sobre as ocorrências de forma simples e direta.</li>
+            <li>Evidenciar a insatisfação popular e mobilizar a gestão pública contra a inércia perante os problemas comunitários.</li>
+            <li>Ajudar os moradores a evitar rotas de risco, especialmente em períodos chuvosos, monitorando pontos críticos à saúde e à segurança.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  proposta: {
+    subtitulo: "Sobre o Projeto",
+    titulo: "Proposta de Valor",
+    html: `
+      <p>
+        O <strong>Sertão em Mapa</strong> resolve a falha na comunicação urbana ao unificar o fluxo de denúncias que
+        antes chegavam de forma fragmentada, transformando-as em um formato claro e consistente.
+      </p>
+      <div class="modal-sobre-box">
+        <span class="modal-sobre-box-titulo">Benefícios para a comunidade</span>
+        <ul class="modal-sobre-lista">
+          <li>Registro de ocorrências urbanas de forma anônima ou cadastrada, informando categorias, descrições e geolocalização.</li>
+          <li>Centralização de dados dispersos em um mapa interativo, auxiliando na prevenção de acidentes.</li>
+          <li>Visibilidade pública às queixas, ampliando a pressão social sobre os órgãos responsáveis.</li>
+          <li>Acompanhamento de cada ocorrência pela comunidade desde o registro até a sua resolução.</li>
+        </ul>
+      </div>
+    `
+  }
+};
+
+function abrirModalSobre(chave) {
+  const dados = CONTEUDO_MODAL_SOBRE[chave] || CONTEUDO_MODAL_SOBRE.historia;
+  if (!overlaySobre || !modalSobreSubtitulo || !modalSobreTitulo || !modalSobreCorpo) return;
+
+  modalSobreSubtitulo.textContent = dados.subtitulo;
+  modalSobreTitulo.textContent = dados.titulo;
+  modalSobreCorpo.innerHTML = dados.html;
+  overlaySobre.hidden = false;
+  modalSobreCorpo.scrollTop = 0;
+}
+
+function fecharModalSobre() {
+  if (overlaySobre) {
+    overlaySobre.hidden = true;
+  }
+}
 
 if (menuSobreWrapper && btnMenuSobre) {
   menuSobreWrapper.addEventListener("mouseenter", () => {
@@ -373,6 +466,40 @@ if (menuSobreWrapper && btnMenuSobre) {
   menuSobreWrapper.addEventListener("mouseleave", () => {
     btnMenuSobre.setAttribute("aria-expanded", "false");
   });
+  btnMenuSobre.addEventListener("click", () => {
+    abrirModalSobre("historia");
+  });
 }
+
+document.querySelectorAll(".menu-sobre-item[data-sobre]").forEach((botao) => {
+  botao.addEventListener("click", () => {
+    abrirModalSobre(botao.dataset.sobre);
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  });
+});
+
+if (btnFecharSobre) {
+  btnFecharSobre.addEventListener("click", fecharModalSobre);
+}
+
+if (btnEntendiSobre) {
+  btnEntendiSobre.addEventListener("click", fecharModalSobre);
+}
+
+if (overlaySobre) {
+  overlaySobre.addEventListener("click", (e) => {
+    if (e.target === overlaySobre) {
+      fecharModalSobre();
+    }
+  });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && overlaySobre && !overlaySobre.hidden) {
+    fecharModalSobre();
+  }
+});
 
 atualizarTela();

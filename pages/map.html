@@ -7,6 +7,7 @@
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../css/registro-ocorrencia.css">
 </head>
 <body class="tela-mapa">
 
@@ -33,18 +34,18 @@
 
     <nav class="topo-direita">
       <div class="menu-sobre-wrapper" id="menu-sobre-wrapper">
-        <a href="about.html" id="btn-menu-sobre" class="btn-info-site" title="Sobre o site" aria-label="Sobre o site" aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-menu-sobre">
+        <button type="button" id="btn-menu-sobre" class="btn-info-site" title="Sobre o site" aria-label="Sobre o site" aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-menu-sobre">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="12" y1="16" x2="12" y2="12"></line>
             <line x1="12" y1="8" x2="12.01" y2="8"></line>
           </svg>
-        </a>
+        </button>
 
         <div id="dropdown-menu-sobre" class="menu-sobre-dropdown" role="menu">
-          <a href="about.html#sobre-projeto" class="menu-sobre-item" role="menuitem">Sobre o Projeto</a>
-          <a href="about.html#missao-visao-valores" class="menu-sobre-item" role="menuitem">Missão, Visão e Valores</a>
-          <a href="about.html#proposta-valor" class="menu-sobre-item" role="menuitem">Proposta de Valor</a>
+          <button type="button" class="menu-sobre-item" role="menuitem" data-sobre="historia">História e Origem</button>
+          <button type="button" class="menu-sobre-item" role="menuitem" data-sobre="mvv">Missão, Visão e Valores</button>
+          <button type="button" class="menu-sobre-item" role="menuitem" data-sobre="proposta">Proposta de Valor</button>
         </div>
       </div>
 
@@ -68,6 +69,116 @@
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
+      </div>
+
+      <!-- Forms de registro -->
+      <div id="overlay-ocorrencia" class="overlay-ocorrencia" hidden>
+
+          <section class="modal-ocorrencia"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="titulo-ocorrencia">
+
+              <button type="button"
+                      id="btn-fechar-ocorrencia"
+                      class="btn-fechar-modal"
+                      aria-label="Fechar formulário">
+                  &times;
+              </button>
+
+              <h2 id="titulo-ocorrencia">Registrar ocorrência</h2>
+
+              <form id="form-ocorrencia">
+
+                  <fieldset class="grupo-formulario">
+                      <legend>Título</legend>
+
+                      <input
+                          type="text"
+                          id="titulo-registro"
+                          placeholder="Título da ocorrência"
+                          required
+                      ></input>
+                  </fieldset>
+
+                  <fieldset class="grupo-formulario">
+                      <legend>Local da ocorrência</legend>
+
+                      <label for="busca-local-ocorrencia">Endereço</label>
+
+                      <div class="campo-busca-local">
+                          <input
+                              type="text"
+                              id="busca-local-ocorrencia"
+                              placeholder="Rua, número ou bairro"
+                              autocomplete="off"
+                              required
+                          >
+
+                          <button type="button" id="btn-buscar-local">
+                              Buscar
+                          </button>
+                      </div>
+
+                      <div id="resultados-local" class="resultados-local"></div>
+
+                      <div id="local-selecionado"
+                          class="local-selecionado"
+                          hidden>
+                          <span>✓ Local selecionado</span>
+                          <p id="endereco-confirmado"></p>
+                      </div>
+                  </fieldset>
+
+                  <fieldset class="grupo-formulario">
+                      <legend>Tipo</legend>
+
+                      <div class="opcoes-tipo">
+
+                          <input type="radio" name="tipo"
+                                id="tipo-alagamento"
+                                value="Alagamento" required>
+                          <label for="tipo-alagamento">Alagamento</label>
+
+                          <input type="radio" name="tipo"
+                                id="tipo-lixo"
+                                value="Lixo acumulado">
+                          <label for="tipo-lixo">Lixo acumulado</label>
+
+                          <input type="radio" name="tipo"
+                                id="tipo-obra"
+                                value="Obra parada">
+                          <label for="tipo-obra">Obra parada</label>
+
+                          <input type="radio" name="tipo"
+                                id="tipo-iluminacao"
+                                value="Iluminação pública">
+                          <label for="tipo-iluminacao">Iluminação pública</label>
+
+                          <input type="radio" name="tipo"
+                                id="tipo-outros"
+                                value="Outros">
+                          <label for="tipo-outros">Outros</label>
+
+                      </div>
+                  </fieldset>
+
+                  <fieldset class="grupo-formulario">
+                      <legend>Descrição</legend>
+
+                      <textarea
+                          id="descricao-ocorrencia"
+                          placeholder="O que está acontecendo?"
+                          required
+                      ></textarea>
+                  </fieldset>
+
+                  <button type="submit" class="btn-enviar-ocorrencia">
+                      Enviar ocorrência
+                  </button>
+
+              </form>
+          </section>
       </div>
 
       <div class="painel-conteudo">
@@ -109,6 +220,7 @@
               <span class="texto-categoria">Outros</span>
             </label>
           </div>
+
         </section>
 
         <section class="secao-filtro">
@@ -134,6 +246,7 @@
           </div>
         </section>
 
+
         <details class="secao-ocorrencias">
           <summary class="cabecalho-ocorrencias">
             <span class="cabecalho-ocorrencias-esq">
@@ -148,6 +261,17 @@
           <div id="lista-ocorrencias" class="lista-cards-ocorrencias"></div>
         </details>
       </div>
+
+      <div class = "painel-sair">
+            <button type = "button" id = "btn-sair" class = "btn-sair-painel" aria-label = "Sair do site">
+              <svg viewBox = "0 0 24 24" width = "20" height = "20" fill = "none" stroke = "currentColor" stroke-width = "2" stroke-linecap = "round" stroke-linejoin = "round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points = "16 17 21 12 16 7"></polyline>
+                <line x1 = "21" y1 = "12" x2 = "9" y2 = "12"></line>
+              </svg>
+              <span> Sair </span>
+            </button>
+          </div>
     </aside>
 
     <section class="coluna-mapa">
@@ -160,10 +284,70 @@
         Filtros
       </button>
       <div id="mapa-osm"></div>
+
+      <!-- Add registro -->
+      <button
+        type="button"
+        id="btn-adicionar-ocorrencia"
+        class="btn-flutuante-ocorrencia"
+        aria-label="Registrar ocorrência"
+        title="Registrar ocorrência"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Registrar ocorrência</span>
+      </button>
+
     </section>
   </main>
 
+  <!-- Modal Informativo (Sobre o Projeto / MVV / Proposta de Valor) -->
+  <div id="overlay-sobre" class="overlay-sobre" hidden>
+    <section class="modal-sobre" role="dialog" aria-modal="true" aria-labelledby="modal-sobre-titulo">
+      <div class="modal-sobre-cabecalho">
+        <div>
+          <span id="modal-sobre-subtitulo" class="modal-sobre-eyebrow">SOBRE O PROJETO</span>
+          <h2 id="modal-sobre-titulo" class="modal-sobre-titulo">Sertão em Mapa</h2>
+        </div>
+        <button type="button" id="btn-fechar-sobre" class="btn-fechar-sobre" aria-label="Fechar janela">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="modal-sobre-corpo" class="modal-sobre-corpo"></div>
+
+      <div class="modal-sobre-rodape">
+        <button type="button" id="btn-entendi-sobre" class="btn-entendi-sobre">Entendi</button>
+      </div>
+    </section>
+  </div>
+
+  <dialog id = "modal-sair" class="modal-sair" aria-labelledby="modal-sair-titulo">
+      <h3 id = "modal-sair-titulo"> Deseja sair do site? </h3>
+      <p> Você será desconectado do Sertão em Mapa. </p>
+      <div class = "modal-sair-acoes">
+        <button type = "button" id = "btn-cancelar-sair" class = "btn-modal btn-modal-secundario"> Cancelar </button>
+        <button type = "button" id = "btn-confirmar-sair" class = "btn-modal btn-modal-perigo"> Sair </button>
+      </div>
+    </dialog>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="../scripts/map.js"></script>
+  <script src="../scripts/registro-ocorrencia.js"></script>
 </body>
 </html>
